@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy policy (draft) – eine</title>
+  <meta name="description" content="Draft privacy policy of Eine Labs Oy. This text is not in force." />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand">
+        <img src="../../assets/logo_whiteback.png" alt="eine logo" />
+      </a>
+      <nav class="nav" aria-label="Page">
+        <a href="./" aria-current="page">Privacy policy</a>
+        <a href="../delete-account/">Account deletion</a>
+        <a href="../../privacy/">Suomi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="legal-main">
+    <article class="container narrow">
+      <h1>Privacy policy</h1>
+      <p class="legal-meta">Draft of 8 December 2026. No effective date is set. No version number is approved.</p>
+      <div class="review-banner" id="draft-notice">
+        <strong>Draft for review.</strong>
+        This text is not an approved privacy policy and it is not in force. Do not publish it as the official policy or link it from Google Play until the Product Owner has approved the wording. The in-app page says the same: the final privacy notice has not been confirmed.
+      </div>
+
+      <p>
+        This page describes how Eine Labs Oy processes personal data in the Eine app and on this website.
+        The description follows the approved cloud-sync and data-governance contract and what the app and backend do in source.
+        Points the approved contract does not settle are marked as proposals. They are not decided.
+      </p>
+
+      <h2 id="controller">Controller and contact details</h2>
+      <p>The controller is Eine Labs Oy.</p>
+      <p>Contact: <a href="mailto:support@einelabs.fi">support@einelabs.fi</a>.</p>
+      <p class="proposed">
+        <strong>Open decision.</strong>
+        A postal address, a business identity code and whether a data protection officer is appointed are not confirmed in this text. They are not invented for this draft.
+      </p>
+
+      <h2 id="accounts">Account and sign-in</h2>
+      <p>
+        An Eine account is a protected profile that a device can be linked to. Sign-in uses a one-time code sent by email.
+        The approved target model names Microsoft Entra External ID as the sign-in service. The email address is processed so that an account can be created and recognised.
+        The sign-in service processes the address. This draft does not claim to know every copy of that address which the sign-in service keeps.
+      </p>
+      <p>
+        Eine maps the result of sign-in to an internal account identifier. The app may also use an installation identifier so that this device is linked to the account.
+        These are not advertising identifiers. Eine does not read location, contacts, calendar, camera, microphone or photos in order to create an account.
+      </p>
+      <p>
+        If you lose access to the registered email, creating a new account does not move earlier data automatically. Recovery goes through support.
+      </p>
+
+      <h2 id="nutrition">Nutritional information</h2>
+      <p>
+        Core-service data are the profile basics, an initial weight if you supply one, meals and meal items, meal names, saved meals and their items, recipes and their ingredients, and the record that you accepted the service.
+        The basics may include birth year, sex, an optional height and an optional initial weight.
+        Chronological body-weight entries are not core-service data.
+      </p>
+      <p>
+        Nutrition calculations are made in the app until a separate decision changes that. The food composition database is reference data. It is not personal data collected about you.
+      </p>
+      <p>
+        The food diary works on the device. Meals are sent to Eine's backend only when the core service is enabled for that account.
+        In an ordinary release build this cloud transfer is closed by default. This page describes the transfer so the description stays accurate if an account is admitted.
+        It does not mean that every installation sends meals to Eine.
+      </p>
+
+      <h2 id="wellbeing">Wellbeing information</h2>
+      <p>
+        Wellbeing information is optional. It includes body-weight entries over time, perceived energy, sleep quality, daily load, symptoms, and metrics and entries you define yourself.
+        You can use the food diary without it.
+      </p>
+      <p>
+        Cloud processing of wellbeing information requires a separate, versioned consent that you can withdraw. The consent is not preselected.
+        Reading this page does not give or withdraw consent. The approved contract limits that consent to synchronisation, backup and restore, and to combining nutrition and wellbeing observations so that Eine Labs Oy can test and develop personalized-nutrition features.
+        Observed associations are not treated as medical diagnoses or as proven causal effects. Eine does not provide medical diagnoses.
+      </p>
+      <p>
+        Cloud transfer happens only after consent and only when the wellbeing cloud service is enabled for the account.
+        Withdrawing consent stops future transfer and development use linked to the profile. Wellbeing history in the cloud, and restorable backups that contain it, are removed from the active systems.
+        Wellbeing information on the device is not deleted automatically. You can delete it separately in the app.
+      </p>
+      <p>
+        The approved contract allows nutrition and wellbeing observations to remain as a development dataset only after a governed anonymization process has been validated and the dataset can no longer be linked to you or to your Eine profile.
+        If anonymization cannot be validated, the contract requires deletion. Two candidate methods have been specified. Neither is approved for retention, and neither is in operation.
+        Eine does not currently keep anonymous nutrition or wellbeing histories after account deletion or after withdrawal of consent.
+        Until then, source data and anonymization candidates are personal data.
+      </p>
+
+      <h2 id="device">Storage on the device</h2>
+      <p>
+        Entries are stored on the device. Without a network connection, changes can stay queued and move later if the cloud service is enabled for the account.
+        History already kept on the device moves only when you start that transfer yourself. Opening a screen does not move it.
+      </p>
+      <p>
+        Signing out or disconnecting does not delete data already stored in the cloud. Deleting the account in the cloud does not delete data stored on this device.
+        Uninstalling the app removes the local copy held by that installation. Data that was never sent cannot be restored from Eine's service.
+      </p>
+
+      <h2 id="sync">Backend synchronisation and backup</h2>
+      <p>
+        When the core service is enabled, eligible local changes synchronise automatically to the protected profile. That synchronisation is part of the core service, not a separate optional add-on.
+        The protected profile is the account's ownership boundary. It can restore data onto a device you have linked to the account.
+        Stopping future transfer does not erase data already stored.
+      </p>
+      <p>
+        The service may process derived nutrition results in order to operate the core service. The app's calculations remain authoritative for now.
+      </p>
+      <p>
+        You can start an encrypted backup yourself. At most ten technical backups are kept per user, and no active copy is older than 180 days.
+        When deletion is accepted, access to the data ends immediately. The provider's technical deletion safeguard may keep a deleted cloud copy for up to seven days. It cannot be used or restored in the Eine app during that time.
+      </p>
+      <p>
+        An invited participant may be asked for an activation code. The code is single-use, and Eine keeps a verifier rather than the code you typed, together with a record of acceptance.
+        Whether this path is open is a separate activation decision. This page does not claim that activation is generally available.
+        Leaving the pilot does not delete the account. When governed account deletion is operating, deleting the account ends active pilot membership.
+      </p>
+
+      <h2 id="purposes">Purposes of processing</h2>
+      <p>The approved contract limits core-service processing to these purposes:</p>
+      <ul>
+        <li>operating, storing and restoring the service</li>
+        <li>security, and detection of calculation and data defects</li>
+        <li>development of non-medical nutrition features</li>
+        <li>improving food-database coverage</li>
+      </ul>
+      <p>
+        Wellbeing information is processed in the cloud only for the purposes of the separate consent: synchronisation, backup, restore, and testing and development of personalized-nutrition features.
+      </p>
+      <p>
+        The data are not used for advertising, sale of profiles, insurance or employment decisions, or medical diagnosis.
+        They are not used for general-purpose AI training without a separate contract.
+      </p>
+
+      <h2 id="lawful-basis">Lawful bases</h2>
+      <p>
+        The legal basis for this processing is not yet confirmed. This text must not be read as if a legal basis had already been chosen.
+        Cloud processing of wellbeing information depends on separate explicit consent. That is an approved governance rule. It is not a published conclusion about a particular statutory article.
+      </p>
+      <p class="proposed">
+        <strong>Open decision.</strong>
+        The lawful basis for the core service, and how nutrition and wellbeing information are characterised in data-protection law, need Product Owner and legal review before publication.
+      </p>
+
+      <h2 id="recipients">Service providers and recipients</h2>
+      <p class="proposed">
+        <strong>Proposed description, not yet approved notice text.</strong>
+        The following parties process data for Eine in the current implementation. The list is not approved for publication as the privacy policy.
+      </p>
+      <ul>
+        <li>Microsoft Entra External ID: sign-in and the email address.</li>
+        <li>Microsoft Azure: Eine's backend and encrypted backups. The recorded intended region for the backend is Sweden Central in the European Union.</li>
+        <li>Expo: app updates. An update check can send the app version, the runtime version, the platform and technical details of the request.</li>
+        <li>GitHub Pages: this website. The site does not create an Eine account, does not set its own analytics cookies and contains no tracking scripts. The site host can process technical connection data, such as an IP address.</li>
+      </ul>
+      <p>
+        The data are not sold. Eine does not disclose them to advertising networks. Whether the parties above count solely as the controller's service providers has not been confirmed in a legal review.
+      </p>
+
+      <h2 id="storage">Storage and transfers</h2>
+      <p class="proposed">
+        <strong>Open decision.</strong>
+        The recorded intended region for the backend is Sweden Central. The locations of the sign-in service, the update service and the website, and any transfer safeguards, are not confirmed in this text.
+        This draft does not claim that all processing stays in the EU or the EEA.
+      </p>
+
+      <h2 id="retention">Retention and deletion</h2>
+      <p>
+        There are at most ten active technical backups, and they are at most 180 days old. The technical deletion safeguard for a deleted cloud copy is at most seven days.
+        The retention period for core-service account records is not yet confirmed, and this text must not be read as if that period had already been decided.
+      </p>
+      <p>
+        Governed account deletion is implemented in source and is not activated in production. No automated deletion service is operating.
+        Until then, a deletion request can be sent to support. The steps, what is deleted and what may remain are described on
+        <a href="../delete-account/">Account deletion</a>.
+        Eine does not currently keep anonymous nutritional histories after account deletion.
+      </p>
+      <p class="proposed">
+        <strong>Open decision.</strong>
+        The retention period for the technical record of a deletion request, and for the wellbeing-consent audit entry, has not been decided. Neither contains the content of meals or wellbeing entries.
+      </p>
+
+      <h2 id="rights">Your rights and controls</h2>
+      <p>In the approved model you can:</p>
+      <ul>
+        <li>read the in-app privacy text in Settings. That text is not a notice in force.</li>
+        <li>stop future cloud transfer</li>
+        <li>export your data. Eine distinguishes a technical backup, an understandable portable export and a broader data-access request. Local export works without wellbeing cloud participation.</li>
+        <li>withdraw wellbeing consent</li>
+        <li>request deletion of the protected profile. That request is not yet available in the app. See <a href="../delete-account/">Account deletion</a>.</li>
+        <li>contact <a href="mailto:support@einelabs.fi">support@einelabs.fi</a></li>
+      </ul>
+      <p class="proposed">
+        <strong>Proposal, requires review.</strong>
+        You can ask for access, rectification, erasure, restriction, objection or portability at the same address.
+        You can also lodge a complaint with the Office of the Data Protection Ombudsman in Finland, <a href="https://tietosuoja.fi/">tietosuoja.fi</a>.
+        No response time has been decided, and this paragraph must not be read as a promise of a deadline.
+      </p>
+
+      <h2 id="security">Security and access restrictions</h2>
+      <p>
+        Ownership in the cloud is derived from sign-in validated on the server. It is not taken from an identifier the app declares on its own.
+        The approved rule forbids logs from containing access tokens, email addresses, meal contents, wellbeing values or storage credentials.
+      </p>
+      <p>
+        The app is built to use an encrypted HTTPS connection to the backend, the sign-in service and the update service.
+        No independent security review has been done, and this page does not claim one.
+      </p>
+
+      <h2 id="version">Version and effective date</h2>
+      <p>
+        This is the draft of 8 December 2026. The identifiers privacy-notice.v1 and core-service-acceptance.v1 are target identifiers. They are not an authority in force.
+        A change is published on this page only after the wording is approved and an effective date is set. Being visible on a development branch does not put the text into force.
+      </p>
+
+      <h2 id="open-decisions">Open decisions before the text can take effect</h2>
+      <ol>
+        <li>Postal address, business identity code and data protection officer.</li>
+        <li>The lawful basis for the core service, and the legal characterisation of nutrition and wellbeing information.</li>
+        <li>The retention period for core-service account records.</li>
+        <li>The retention period for the technical deletion record and for the wellbeing-consent audit entry.</li>
+        <li>Whether an anonymized development dataset will be retained later. Nothing is retained that way now, and neither candidate method is approved.</li>
+        <li>The target time for a deletion request, and whether the email channel is accepted as the public deletion request.</li>
+        <li>An approved version number and an effective date.</li>
+        <li>Service-provider locations and transfer safeguards.</li>
+        <li>Whether the service is limited to adults. This draft sets no age limit.</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>eine</strong><br />
+        Eine Labs Oy
+      </div>
+      <nav class="footer-links" aria-label="Site information">
+        <a href="./" aria-current="page">Privacy policy</a>
+        <a href="../delete-account/">Account deletion</a>
+      </nav>
+      <div class="footer-note">Draft. This text is not in force.</div>
+    </div>
+  </footer>
+</body>
+</html>
