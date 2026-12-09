@@ -37,14 +37,13 @@ const privacyIds = [
 ];
 
 const deletionIds = [
-  'available',
+  'request',
   'verification',
   'required-information',
   'account',
   'records',
   'retained',
   'completion',
-  'prepared',
   'contact',
 ];
 
@@ -117,9 +116,10 @@ for (const rel of pages) {
   if (/AccountKey|BEGIN [A-Z ]*PRIVATE|postgres:\/\/|password\s*=|api[_-]?key/i.test(html)) {
     fail(rel + ' contains secret-shaped text');
   }
+  if (/einelabs\.fi/i.test(html)) fail(rel + ' still names the non-operational .fi address');
   const emails = html.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || [];
   for (const email of emails) {
-    if (email.toLowerCase() !== 'support@einelabs.fi') fail(rel + ' unexpected email ' + email);
+    if (email.toLowerCase() !== 'support@einelabs.com') fail(rel + ' unexpected email ' + email);
   }
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail(rel + ' must have exactly one h1');
 
@@ -164,10 +164,16 @@ function requirePhrase(rel, phrase) {
 
 requirePhrase('privacy/index.html', 'Eine Labs Oy');
 requirePhrase('en/privacy/index.html', 'Eine Labs Oy');
-requirePhrase('privacy/index.html', 'support@einelabs.fi');
-requirePhrase('en/privacy/index.html', 'support@einelabs.fi');
-requirePhrase('privacy/index.html', 'Käsittelyn oikeusperustetta ei ole vielä vahvistettu.');
-requirePhrase('en/privacy/index.html', 'The legal basis for this processing is not yet confirmed.');
+requirePhrase('privacy/index.html', 'support@einelabs.com');
+requirePhrase('en/privacy/index.html', 'support@einelabs.com');
+requirePhrase('privacy/index.html', 'käsitellään olemassa olevalla sopimusmallilla');
+requirePhrase('en/privacy/index.html', 'existing contractual model');
+requirePhrase('privacy/index.html', 'ei ole nimennyt erillistä tietosuojavastaavaa');
+requirePhrase('en/privacy/index.html', 'has not appointed a separate data protection officer');
+requirePhrase('privacy/index.html', 'suostumusversio on 1.1');
+requirePhrase('en/privacy/index.html', 'consent version in force is 1.1');
+requirePhrase('delete-account/index.html', 'ei ole nimennyt erillistä tietosuojavastaavaa');
+requirePhrase('en/delete-account/index.html', 'has not appointed a separate data protection officer');
 requirePhrase('privacy/index.html', 'ei säilytä tällä hetkellä anonymisoitua');
 requirePhrase('en/privacy/index.html', 'does not currently keep anonymous');
 requirePhrase('privacy/index.html', '180');

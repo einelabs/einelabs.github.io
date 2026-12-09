@@ -26,7 +26,7 @@
   <main id="content" class="legal-main">
     <article class="container narrow">
       <h1>Privacy policy</h1>
-      <p class="legal-meta">Draft of 8 December 2026. No effective date is set. No version number is approved.</p>
+      <p class="legal-meta">Draft of 9 December 2026. No effective date is set. No version number is approved.</p>
       <div class="review-banner" id="draft-notice">
         <strong>Draft for review.</strong>
         This text is not an approved privacy policy and it is not in force. Do not publish it as the official policy or link it from Google Play until the Product Owner has approved the wording. The in-app page says the same: the final privacy notice has not been confirmed.
@@ -40,10 +40,11 @@
 
       <h2 id="controller">Controller and contact details</h2>
       <p>The controller is Eine Labs Oy.</p>
-      <p>Contact: <a href="mailto:support@einelabs.fi">support@einelabs.fi</a>.</p>
+      <p>Contact, including privacy inquiries: <a href="mailto:support@einelabs.com">support@einelabs.com</a>.</p>
+      <p>Eine Labs Oy has not appointed a separate data protection officer. Privacy inquiries can be sent to <a href="mailto:support@einelabs.com">support@einelabs.com</a>.</p>
       <p class="proposed">
         <strong>Open decision.</strong>
-        A postal address, a business identity code and whether a data protection officer is appointed are not confirmed in this text. They are not invented for this draft.
+        A postal address and a business identity code are not confirmed in this text. They are not invented for this draft. The fact that no data protection officer is appointed now does not decide whether an appointment could later be required.
       </p>
 
       <h2 id="accounts">Account and sign-in</h2>
@@ -84,6 +85,9 @@
         Cloud processing of wellbeing information requires a separate, versioned consent that you can withdraw. The consent is not preselected.
         Reading this page does not give or withdraw consent. The approved contract limits that consent to synchronisation, backup and restore, and to combining nutrition and wellbeing observations so that Eine Labs Oy can test and develop personalized-nutrition features.
         Observed associations are not treated as medical diagnoses or as proven causal effects. Eine does not provide medical diagnoses.
+      </p>
+      <p>
+        The consent version in force is 1.1. It covers synchronisation, backup and restore, testing and development of personalized-nutrition features within the scope stated in the consent, and testing and development of safe anonymization methods within that same scope. During development of the methods the data remain personal data. The consent is not extended beyond that text, and no separate general development consent is requested.
       </p>
       <p>
         Cloud transfer happens only after consent and only when the wellbeing cloud service is enabled for the account.
@@ -144,12 +148,18 @@
 
       <h2 id="lawful-basis">Lawful bases</h2>
       <p>
-        The legal basis for this processing is not yet confirmed. This text must not be read as if a legal basis had already been chosen.
-        Cloud processing of wellbeing information depends on separate explicit consent. That is an approved governance rule. It is not a published conclusion about a particular statutory article.
+        The core food diary, nutritional calculations and the processing the service needs are handled under the existing contractual model. They are necessary parts of the Eine service.
+        No separate mandatory consent for special-category data is requested for the core service, and no new consent screen is added to onboarding.
       </p>
-      <p class="proposed">
-        <strong>Open decision.</strong>
-        The lawful basis for the core service, and how nutrition and wellbeing information are characterised in data-protection law, need Product Owner and legal review before publication.
+      <p>
+        A preliminary external legal assessment identified uncertainty about whether some nutritional analyses or inferences from them are special-category health data.
+        The Product Owner acknowledges the uncertainty and keeps the existing model at this stage.
+        The decision does not mean that the uncertainty has been resolved, and it is not a new binding legal interpretation.
+        The model will be reassessed if material new regulatory guidance emerges, a supervisory authority challenges the interpretation, the application begins producing materially different health-related inferences, a new purpose materially changes the character of the data, or other substantial evidence warrants reassessment.
+      </p>
+      <p>
+        Cloud processing of optional wellbeing information rests on a separate explicit consent, version 1.1.
+        This acceptance does not cover wellbeing information, and declining it does not block the food diary.
       </p>
 
       <h2 id="recipients">Service providers and recipients</h2>
@@ -180,10 +190,10 @@
         The retention period for core-service account records is not yet confirmed, and this text must not be read as if that period had already been decided.
       </p>
       <p>
-        Governed account deletion is implemented in source and is not activated in production. No automated deletion service is operating.
-        Until then, a deletion request can be sent to support. The steps, what is deleted and what may remain are described on
-        <a href="../delete-account/">Account deletion</a>.
+        Deletion of the account and the personal data linked to it is described on <a href="../delete-account/">Account deletion</a>.
+        Eine does not offer a way to donate data for retention after account deletion.
         Eine does not currently keep anonymous nutritional histories after account deletion.
+        Publication of the deletion page waits until governed deletion has been activated and verified. It is not activated in production.
       </p>
       <p class="proposed">
         <strong>Open decision.</strong>
@@ -198,7 +208,7 @@
         <li>export your data. Eine distinguishes a technical backup, an understandable portable export and a broader data-access request. Local export works without wellbeing cloud participation.</li>
         <li>withdraw wellbeing consent</li>
         <li>request deletion of the protected profile. That request is not yet available in the app. See <a href="../delete-account/">Account deletion</a>.</li>
-        <li>contact <a href="mailto:support@einelabs.fi">support@einelabs.fi</a></li>
+        <li>contact <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
       </ul>
       <p class="proposed">
         <strong>Proposal, requires review.</strong>
@@ -219,21 +229,18 @@
 
       <h2 id="version">Version and effective date</h2>
       <p>
-        This is the draft of 8 December 2026. The identifiers privacy-notice.v1 and core-service-acceptance.v1 are target identifiers. They are not an authority in force.
+        This is the draft of 9 December 2026. The identifiers privacy-notice.v1 and core-service-acceptance.v1 are target identifiers. They are not an authority in force. This page does not change the approved core-acceptance wording or its version identifier.
         A change is published on this page only after the wording is approved and an effective date is set. Being visible on a development branch does not put the text into force.
       </p>
 
       <h2 id="open-decisions">Open decisions before the text can take effect</h2>
       <ol>
-        <li>Postal address, business identity code and data protection officer.</li>
-        <li>The lawful basis for the core service, and the legal characterisation of nutrition and wellbeing information.</li>
+        <li>Postal address and business identity code.</li>
         <li>The retention period for core-service account records.</li>
         <li>The retention period for the technical deletion record and for the wellbeing-consent audit entry.</li>
-        <li>Whether an anonymized development dataset will be retained later. Nothing is retained that way now, and neither candidate method is approved.</li>
-        <li>The target time for a deletion request, and whether the email channel is accepted as the public deletion request.</li>
-        <li>An approved version number and an effective date.</li>
-        <li>Service-provider locations and transfer safeguards.</li>
+        <li>Service-provider locations and transfer safeguards. The recorded backend region remains Sweden Central.</li>
         <li>Whether the service is limited to adults. This draft sets no age limit.</li>
+        <li>An approved privacy-policy version number and an effective date. Publication also waits until account deletion has been activated and verified.</li>
       </ol>
     </article>
   </main>

@@ -29,6 +29,7 @@ The repository maintains Eine Labs Oy's public website and public-facing informa
 - Do not invent a lawful basis, a retention period or any other legal commitment.
 - Where an approved contract does not answer the point, write a separate proposal and mark it for Product Owner and legal review.
 - Product Owner review is required before a privacy or account-deletion statement is published.
+- The public support address is `support@einelabs.com`. The address `support@einelabs.fi` is not operational and must not be published as a contact.
 - Finnish and English versions must say the same thing.
 
 ## Publishing
