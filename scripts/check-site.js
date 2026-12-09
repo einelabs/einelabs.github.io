@@ -164,6 +164,10 @@ function requirePhrase(rel, phrase) {
 
 requirePhrase('privacy/index.html', 'Eine Labs Oy');
 requirePhrase('en/privacy/index.html', 'Eine Labs Oy');
+requirePhrase('privacy/index.html', '3632515-7');
+requirePhrase('en/privacy/index.html', '3632515-7');
+requirePhrase('privacy/index.html', 'Jollaksentie 69 B, 00850 Helsinki');
+requirePhrase('en/privacy/index.html', 'Jollaksentie 69 B, 00850 Helsinki, Finland');
 requirePhrase('privacy/index.html', 'support@einelabs.com');
 requirePhrase('en/privacy/index.html', 'support@einelabs.com');
 requirePhrase('privacy/index.html', 'käsitellään olemassa olevalla sopimusmallilla');

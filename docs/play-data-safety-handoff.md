@@ -2,7 +2,7 @@
 
 Status: decision-ready mapping for Product Owner review, 9 December 2026. Nothing here is entered in Play Console. The website privacy and deletion pages are publication candidates. They are not in force. Account deletion is not activated. Anonymization V1 is inactive. Dataset A and Dataset B are not approved for retention.
 
-The public contact on these pages is `support@einelabs.com`. Eine Labs Oy has not appointed a data protection officer. The in-app screen `app/(tabs)/lisatiedot.tsx` still shows `support@einelabs.fi` and says the final notice is not confirmed. That older address is not operational. Changing the app string is a separate app change and is not part of the website pull request.
+The controller on the privacy pages is Eine Labs Oy, business ID 3632515-7, registered address Jollaksentie 69 B, 00850 Helsinki, Finland. The public contact is `support@einelabs.com`. Eine Labs Oy has not appointed a data protection officer. The in-app screen `app/(tabs)/lisatiedot.tsx` still shows `support@einelabs.fi` and says the final notice is not confirmed. That older address is not operational. Changing the app string is a separate app change and is not part of the website pull request.
 
 Google's Data safety form treats a transfer to a service provider that processes data on the developer's behalf as collection, not as sharing. Microsoft (Entra and Azure) and Expo are used that way. This map does not mark those transfers as "Shared". Counsel still needs to confirm that reading for Expo, because an update check sends request metadata under Expo's terms.
 
