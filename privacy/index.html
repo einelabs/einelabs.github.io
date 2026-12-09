@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tietosuojakäytäntö (luonnos) – eine</title>
+  <meta name="description" content="Luonnos Eine Labs Oy:n tietosuojakäytännöksi. Teksti ei ole voimassa." />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../assets/logo_whiteback.png" alt="eine logo" />
+      </a>
+      <nav class="nav" aria-label="Sivu">
+        <a href="./" aria-current="page">Tietosuojakäytäntö</a>
+        <a href="../delete-account/">Tilin poistaminen</a>
+        <a href="../en/privacy/">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sisalto" class="legal-main">
+    <article class="container narrow">
+      <h1>Tietosuojakäytäntö</h1>
+      <p class="legal-meta">Luonnos 9.12.2026. Voimaantulopäivää ei ole asetettu. Hyväksyttyä versionumeroa ei ole.</p>
+      <div class="review-banner" id="draft-notice">
+        <strong>Luonnos tarkastusta varten.</strong>
+        Tämä teksti ei ole hyväksytty tietosuojakäytäntö eikä se ole voimassa. Sitä ei saa julkaista virallisena käytäntönä eikä linkittää Google Playhin, ennen kuin tuotteen omistaja on hyväksynyt sanamuodon. Sovelluksen sisäinen sivu kertoo saman: lopullista tietosuojailmoitusta ei ole vahvistettu.
+      </div>
+
+      <p>
+        Tällä sivulla kuvataan, miten Eine Labs Oy käsittelee henkilötietoja Eine-sovelluksessa ja tällä verkkosivustolla.
+        Kuvaus perustuu hyväksyttyyn pilvisynkronoinnin ja tiedonhallinnan sopimukseen sekä siihen, mitä sovellus ja palvelin lähdekoodissa tekevät.
+        Kohdat, joita hyväksytty sopimus ei ratkaise, on merkitty ehdotuksiksi. Niitä ei ole päätetty.
+      </p>
+
+      <h2 id="controller">Rekisterinpitäjä ja yhteystiedot</h2>
+      <p>Rekisterinpitäjä on Eine Labs Oy, y-tunnus 3632515-7.</p>
+      <p>Rekisteröity osoite: Jollaksentie 69 B, 00850 Helsinki, Suomi.</p>
+      <p>Yhteys ja tietosuojayhteydenotot: <a href="mailto:support@einelabs.com">support@einelabs.com</a>.</p>
+      <p>Eine Labs Oy ei ole nimennyt erillistä tietosuojavastaavaa. Tietosuojaa koskevat yhteydenotot voi lähettää osoitteeseen <a href="mailto:support@einelabs.com">support@einelabs.com</a>.</p>
+      <p>Se, ettei tietosuojavastaavaa ole nyt nimetty, ei ratkaise, voisiko nimeäminen myöhemmin olla tarpeen.</p>
+
+      <h2 id="accounts">Tili ja kirjautuminen</h2>
+      <p>
+        Eine-tili on suojattu profiili, johon laite voidaan yhdistää. Kirjautuminen käyttää sähköpostiin lähetettävää kertakäyttökoodia.
+        Hyväksytty kohdemalli nimeää kirjautumispalveluksi Microsoft Entra External ID:n. Sähköpostiosoitetta käsitellään, jotta tili voidaan luoda ja tunnistaa.
+        Kirjautumispalvelu käsittelee osoitteen. Tämä luonnos ei väitä tuntevansa jokaista kopiota, jonka kirjautumispalvelu siitä säilyttää.
+      </p>
+      <p>
+        Eine yhdistää kirjautumisen tuloksen sisäiseen tilitunnisteeseen. Sovellus voi käyttää myös asennustunnistetta, jotta juuri tämä laite liitetään tiliin.
+        Nämä eivät ole mainostunnisteita. Eine ei lue sijaintia, yhteystietoja, kalenteria, kameraa, mikrofonia tai kuvia tilin luomista varten.
+      </p>
+      <p>
+        Jos pääsy rekisteröityyn sähköpostiin katoaa, uuden tilin luominen ei siirrä aiempia tietoja automaattisesti. Palautus kulkee tuen kautta.
+      </p>
+
+      <h2 id="nutrition">Ravitsemustiedot</h2>
+      <p>
+        Ydinpalvelun tietoja ovat profiilin perustiedot, alkupaino jos annat sen, ateriat ja niiden osat, aterioiden nimet, tallennetut ateriat ja niiden osat, reseptit ja niiden ainekset sekä merkintä siitä, että olet hyväksynyt palvelun.
+        Perustietoihin voi kuulua syntymävuosi, sukupuoli, vapaaehtoinen pituus ja vapaaehtoinen alkupaino.
+        Aikajärjestyksessä olevat painomerkinnät eivät ole ydinpalvelun tietoja.
+      </p>
+      <p>
+        Ravitsemuslaskelmat tehdään sovelluksessa, kunnes erillinen päätös muuttaa sen. Ruokakoostumustietokanta on viitetietoa. Se ei ole sinusta kerättyä henkilötietoa.
+      </p>
+      <p>
+        Ruokapäiväkirja toimii laitteella. Ateriat lähtevät Einen palvelimelle vain, kun ydinpalvelu on kyseisellä tilillä käytössä.
+        Tavallisessa julkaisukoonnissa tämä pilvisiirto on oletuksena suljettu. Tämä sivu kuvaa siirron, jotta kuvaus pysyy oikeana, jos tili hyväksytään palveluun.
+        Se ei tarkoita, että jokainen asennus lähettää aterioita Eineen.
+      </p>
+
+      <h2 id="wellbeing">Hyvinvointitiedot</h2>
+      <p>
+        Hyvinvointitiedot ovat vapaaehtoisia. Niihin kuuluvat ajan kuluessa kirjatut painomerkinnät, koettu vireys, unen laatu, päivän kuormitus, oireet sekä itse määrittelemäsi mittarit ja merkinnät.
+        Ruokapäiväkirjaa voi käyttää ilman niitä.
+      </p>
+      <p>
+        Hyvinvointitietojen pilvikäsittely edellyttää erillistä, versionoitua ja peruutettavissa olevaa suostumusta. Suostumusta ei ole esivalittu.
+        Tämän sivun lukeminen ei anna eikä peruuta suostumusta. Hyväksytty sopimus rajaa suostumuksen synkronointiin, varmuuskopiointiin ja palauttamiseen sekä ravinto- ja hyvinvointihavaintojen yhdistämiseen, jotta Eine Labs Oy voi testata ja kehittää yksilöllisen ravitsemuksen toimintoja.
+        Havaittuja yhteyksiä ei käsitellä lääketieteellisinä diagnooseina eikä varmoina syy-seuraussuhteina. Eine ei anna lääketieteellisiä diagnooseja.
+      </p>
+      <p>
+        Voimassa oleva suostumusversio on 1.1. Se kattaa synkronoinnin, varmuuskopioinnin ja palauttamisen, yksilöllisen ravitsemuksen toimintojen testaamisen ja kehittämisen suostumuksessa kuvatussa laajuudessa sekä turvallisten anonymisointimenetelmien testaamisen ja kehittämisen samassa laajuudessa. Menetelmien kehittämisen aikana tiedot ovat edelleen henkilötietoa. Suostumusta ei laajenneta tämän tekstin ulkopuolelle, eikä yleistä erillistä kehityssuostumusta pyydetä.
+      </p>
+      <p>
+        Pilvisiirto tapahtuu vain suostumuksen jälkeen ja vain, kun hyvinvointitietojen pilvipalvelu on tilillä käytössä.
+        Suostumuksen peruuttaminen pysäyttää tulevan siirron ja profiiliin yhdistetyn kehittämiskäytön. Pilvessä oleva hyvinvointihistoria ja sitä sisältävät palautettavat varmuuskopiot poistetaan aktiivisista järjestelmistä.
+        Laitteella olevia hyvinvointitietoja ei poisteta automaattisesti. Ne voi poistaa erikseen sovelluksessa.
+      </p>
+      <p>
+        Hyväksytty sopimus sallii ravinto- ja hyvinvointihavaintojen jäämisen kehittämisaineistoksi vain sen jälkeen, kun hallittu anonymisointi on validoitu eikä aineistoa voi enää yhdistää sinuun tai Eine-profiiliisi.
+        Jos anonymisointia ei voida validoida, sopimus edellyttää poistoa. Kaksi ehdokasmenetelmää on määritelty. Kumpaakaan ei ole hyväksytty säilytykseen, eikä kumpikaan ole käytössä.
+        Eine ei säilytä tällä hetkellä anonymisoitua ravinto- tai hyvinvointihistoriaa tilin poiston tai suostumuksen peruutuksen jälkeen.
+        Siihen asti lähdeaineisto ja anonymisointiehdokkaat ovat henkilötietoa.
+      </p>
+
+      <h2 id="device">Laitteelle tallentaminen</h2>
+      <p>
+        Kirjaukset tallentuvat laitteelle. Ilman verkkoyhteyttä muutokset voivat jäädä jonoon ja siirtyä myöhemmin, jos pilvipalvelu on tilillä käytössä.
+        Aiemmin laitteelle kertynyt historia siirtyy vain, kun käynnistät siirron itse. Näytön avaaminen ei siirrä sitä.
+      </p>
+      <p>
+        Uloskirjautuminen tai yhteyden katkaiseminen ei poista pilveen jo tallennettuja tietoja. Tilin poistaminen pilvestä ei poista tälle laitteelle tallennettuja tietoja.
+        Sovelluksen poistaminen laitteelta poistaa asennuksen paikallisen kopion. Pilveen lähettämättä jäänyttä tietoa ei voi palauttaa Einen palvelusta.
+      </p>
+
+      <h2 id="sync">Palvelinsynkronointi ja varmuuskopio</h2>
+      <p>
+        Kun ydinpalvelu on käytössä, kelvolliset paikalliset muutokset siirtyvät automaattisesti suojattuun profiiliin. Siirto on osa ydinpalvelua, ei erillinen valinnainen lisä.
+        Suojattu profiili on tilin omistusraja. Sillä tiedot voidaan palauttaa laitteelle, jonka olet yhdistänyt tiliin.
+        Tulevan siirron keskeyttäminen ei poista jo tallennettuja tietoja.
+      </p>
+      <p>
+        Palvelin voi käsitellä johdettuja ravitsemustuloksia ydinpalvelun toimintaa varten. Sovelluksen laskelmat ovat toistaiseksi määrääviä.
+      </p>
+      <p>
+        Voit itse käynnistää salatun varmuuskopion. Teknisiä varmuuskopioita pidetään enintään kymmenen käyttäjää kohti, eikä yksikään aktiivinen kopio ole yli 180 päivää vanha.
+        Kun poisto on hyväksytty, pääsy tietoihin päättyy heti. Palveluntarjoajan tekninen poistoturva voi säilyttää poistetun pilvikopion enintään seitsemän päivää. Sitä ei voi tuona aikana käyttää tai palauttaa Eine-sovelluksessa.
+      </p>
+      <p>
+        Kutsuttu osallistuja voidaan pyytää antamaan aktivointikoodi. Koodi on kertakäyttöinen, ja Eine säilyttää siitä tarkisteen, ei kirjoittamaasi koodia, sekä merkinnän hyväksynnästä.
+        Se, onko tämä polku auki, on erillinen käyttöönottopäätös. Tämä sivu ei väitä, että aktivointi on yleisesti käytössä.
+        Pilotista lähteminen ei poista tiliä. Kun hallittu tilin poisto on käytössä, tilin poistaminen päättää aktiivisen pilottijäsenyyden.
+      </p>
+
+      <h2 id="purposes">Käsittelyn tarkoitukset</h2>
+      <p>Hyväksytty sopimus rajaa ydinpalvelun käsittelyn näihin tarkoituksiin:</p>
+      <ul>
+        <li>palvelun toiminta, säilytys ja palautus</li>
+        <li>tietoturva sekä laskenta- ja tietovirheiden havaitseminen</li>
+        <li>ei-lääketieteellisten ravitsemustoimintojen kehittäminen</li>
+        <li>ruokatietokannan kattavuuden parantaminen</li>
+      </ul>
+      <p>
+        Hyvinvointitietoja käsitellään pilvessä vain erillisen suostumuksen tarkoituksiin: synkronointi, varmuuskopiointi, palautus ja yksilöllisen ravitsemuksen toimintojen testaaminen ja kehittäminen.
+      </p>
+      <p>
+        Tietoja ei käytetä mainontaan, profiilien myyntiin, vakuutus- tai työpäätöksiin eikä lääketieteelliseen diagnoosiin.
+        Niitä ei käytetä yleiseen tekoälyn koulutukseen ilman erillistä sopimusta.
+      </p>
+
+      <h2 id="lawful-basis">Oikeusperusteet</h2>
+      <p>
+        Ydinpalvelun ruokapäiväkirja, ravitsemuslaskelmat ja palvelun kannalta välttämätön toiminta käsitellään olemassa olevalla sopimusmallilla. Ne ovat Einen palvelun välttämättömiä osia.
+        Ydinpalvelua varten ei pyydetä erillistä pakollista suostumusta erityisiin henkilötietoryhmiin, eikä käyttöönottoon lisätä uutta suostumusnäyttöä.
+      </p>
+      <p>
+        Alustava ulkoinen oikeudellinen arvio on tunnistanut epävarmuuden siitä, ovatko jotkin ravitsemusanalyysit tai niistä tehdyt päätelmät erityisiin henkilötietoryhmiin kuuluvaa terveystietoa.
+        Tuotteen omistaja tunnustaa epävarmuuden ja pitää nykyisen mallin voimassa tässä vaiheessa.
+        Päätös ei tarkoita, että epävarmuus olisi ratkaistu, eikä se ole uusi sitova oikeudellinen tulkinta.
+        Mallia arvioidaan uudelleen, jos olennaista uutta viranomaisohjetta tulee, valvontaviranomainen kyseenalaistaa tulkinnan, sovellus alkaa tuottaa olennaisesti erilaisia terveyteen liittyviä päätelmiä, uusi käyttötarkoitus muuttaa tietojen luonnetta olennaisesti tai muu painava peruste sitä vaatii.
+      </p>
+      <p>
+        Vapaaehtoisten hyvinvointitietojen pilvikäsittely perustuu erilliseen nimenomaiseen suostumukseen, versioon 1.1.
+        Tämä hyväksyntä ei kata hyvinvointitietoja, eikä niiden kieltäminen estä ruokapäiväkirjaa.
+      </p>
+
+      <h2 id="recipients">Palveluntarjoajat ja vastaanottajat</h2>
+      <p class="proposed">
+        <strong>Ehdotettu kuvaus, ei vielä hyväksytty ilmoitusteksti.</strong>
+        Seuraavat tahot käsittelevät tietoja Einen puolesta nykyisessä toteutuksessa. Luetteloa ei ole hyväksytty julkaistavaksi tietosuojakäytäntönä.
+      </p>
+      <ul>
+        <li>Microsoft Entra External ID: kirjautuminen ja sähköpostiosoite.</li>
+        <li>Microsoft Azure: Einen palvelin ja salatut varmuuskopiot. Palvelimen tarkoitetuksi alueeksi on kirjattu Sweden Central Euroopan unionissa.</li>
+        <li>Expo: sovelluspäivitykset. Päivitystarkistus voi lähettää sovelluksen version, ajonaikaisen version, alustan ja pyynnön teknisiä tietoja.</li>
+        <li>GitHub Pages: tämä verkkosivusto. Sivusto ei luo Eine-tiliä, ei aseta omia analytiikkaevästeitä eikä sisällä seurantaskriptejä. Sivuston toimittaja voi käsitellä yhteyden teknisiä tietoja, kuten IP-osoitteen.</li>
+      </ul>
+      <p>
+        Tietoja ei myydä. Eine ei luovuta niitä mainosverkostoille. Sitä, lasketaanko edellä mainitut yksinomaan rekisterinpitäjän palveluntarjoajiksi, ei ole vahvistettu oikeudellisessa tarkastuksessa.
+      </p>
+
+      <h2 id="storage">Säilytyspaikka ja siirrot</h2>
+      <p class="proposed">
+        <strong>Avoin päätös.</strong>
+        Palvelimen tarkoitetuksi alueeksi on kirjattu Sweden Central. Kirjautumispalvelun, päivityspalvelun ja verkkosivuston sijainteja sekä mahdollisia siirtosuojaimia ei ole vahvistettu tähän tekstiin.
+        Luonnos ei väitä, että kaikki käsittely pysyy EU:n tai ETA:n alueella.
+      </p>
+
+      <h2 id="retention">Säilytysaika ja poisto</h2>
+      <p>
+        Aktiivisia teknisiä varmuuskopioita on enintään kymmenen, ja ne ovat enintään 180 päivää vanhoja. Poistetun pilvikopion tekninen poistoturva on enintään seitsemän päivää.
+        Ydinpalvelun tilitietojen säilytysaikaa ei ole vielä vahvistettu, eikä tätä tekstiä saa lukea niin, että sellainen aika olisi jo päätetty.
+      </p>
+      <p>
+        Tilin ja siihen liittyvien henkilötietojen poisto kuvataan sivulla <a href="../delete-account/">Tilin poistaminen</a>.
+        Eine ei tarjoa mahdollisuutta luovuttaa tietoja säilytettäväksi tilin poiston jälkeen.
+        Eine ei säilytä tällä hetkellä anonymisoitua ravintohistoriaa tilin poiston jälkeen.
+        Poistosivun julkaisu odottaa, että hallittu poisto on otettu käyttöön ja tarkistettu. Sitä ei ole aktivoitu tuotannossa.
+      </p>
+      <p class="proposed">
+        <strong>Avoin päätös.</strong>
+        Poistopyynnön teknisen kirjauksen ja hyvinvointisuostumuksen tarkastusmerkinnän säilytysaikaa ei ole päätetty. Kumpikaan ei sisällä aterioiden tai hyvinvointimerkintöjen sisältöä.
+      </p>
+
+      <h2 id="rights">Oikeutesi ja hallintakeinot</h2>
+      <p>Hyväksytyssä mallissa voit:</p>
+      <ul>
+        <li>lukea sovelluksen tietosuojatekstiä asetuksista. Se teksti ei ole voimassa oleva ilmoitus.</li>
+        <li>keskeyttää tulevan pilvisiirron</li>
+        <li>viedä tietosi. Eine erottaa teknisen varmuuskopion, ymmärrettävän siirrettävän viennin ja laajemman tietopyynnön. Paikallinen vienti toimii ilman hyvinvointitietojen pilviosallistumista.</li>
+        <li>peruuttaa hyvinvointisuostumuksen</li>
+        <li>pyytää suojatun profiilin poistoa. Pyyntö ei ole vielä käytettävissä sovelluksessa. Katso <a href="../delete-account/">Tilin poistaminen</a>.</li>
+        <li>ottaa yhteyttä osoitteeseen <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
+      </ul>
+      <p class="proposed">
+        <strong>Ehdotus, vaatii tarkastuksen.</strong>
+        Voit pyytää pääsyä tietoihin, niiden oikaisua, poistoa, käsittelyn rajoittamista, vastustamista tai siirtoa samasta osoitteesta.
+        Voit myös tehdä valituksen Tietosuojavaltuutetun toimistolle, <a href="https://tietosuoja.fi/">tietosuoja.fi</a>.
+        Vasteaikaa ei ole päätetty, eikä tätä kappaletta saa lukea lupauksena määräajasta.
+      </p>
+
+      <h2 id="security">Tietoturva ja pääsy</h2>
+      <p>
+        Pilven omistajuus johdetaan palvelimella todennetusta kirjautumisesta. Sitä ei oteta sovelluksen itse ilmoittamasta tunnisteesta.
+        Hyväksytty sääntö kieltää kirjaamasta lokeihin pääsytunnuksia, sähköpostiosoitteita, ateriasisältöä, hyvinvointiarvoja tai tallennustunnuksia.
+      </p>
+      <p>
+        Sovellus on rakennettu käyttämään salattua HTTPS-yhteyttä palvelimeen, kirjautumispalveluun ja päivityspalveluun.
+        Riippumatonta tietoturva-auditointia ei ole tehty, eikä tämä sivu väitä sellaista.
+      </p>
+
+      <h2 id="version">Versio ja voimaantulo</h2>
+      <p>
+        Tämä on luonnos 9.12.2026. Tunnukset <span lang="en">privacy-notice.v1</span> ja <span lang="en">core-service-acceptance.v1</span> ovat kohdetunnisteita. Ne eivät ole voimassa oleva auktoriteetti. Hyväksyttyä ydinpalvelun hyväksyntätekstiä tai sen versionumeroa ei muuteta tällä sivulla.
+        Muutos julkaistaan tällä sivulla vasta, kun sanamuoto on hyväksytty ja voimaantulopäivä on asetettu. Näkyvyys kehityshaarassa ei tee tekstistä voimassa olevaa.
+      </p>
+
+      <h2 id="open-decisions">Avoimet päätökset ennen voimaantuloa</h2>
+      <ol>
+        <li>Ydinpalvelun tilitietojen säilytysaika.</li>
+        <li>Poistopyynnön teknisen kirjauksen ja hyvinvointisuostumuksen tarkastusmerkinnän säilytysaika.</li>
+        <li>Palveluntarjoajien sijainnit ja siirtosuojaimet. Palvelimen kirjatuksi alueeksi jää Sweden Central.</li>
+        <li>Se, rajataanko palvelu aikuisille. Ikärajaa ei ole tässä luonnoksessa asetettu.</li>
+        <li>Hyväksytty tietosuojakäytännön versionumero ja voimaantulopäivä. Julkaisu odottaa myös, että tilin poisto on otettu käyttöön ja tarkistettu.</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>eine</strong><br />
+        Eine Labs Oy
+      </div>
+      <nav class="footer-links" aria-label="Sivuston tiedot">
+        <a href="./" aria-current="page">Tietosuojakäytäntö</a>
+        <a href="../delete-account/">Tilin poistaminen</a>
+      </nav>
+      <div class="footer-note">Luonnos. Teksti ei ole voimassa.</div>
+    </div>
+  </footer>
+</body>
+</html>
