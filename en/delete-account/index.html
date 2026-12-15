@@ -85,6 +85,7 @@
         <li>Local data stored on this device. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device.</li>
         <li>The wellbeing-consent audit entry. It does not contain wellbeing content.</li>
         <li>The technical record of the deletion request: closed status codes and counts, no content.</li>
+        <li>A record that the sign-in identifier was deleted, so that a deleted account cannot silently return. It holds no meals, profile details or email address.</li>
         <li>A used activation-code row with no person attached. A used code stays used.</li>
         <li>The sign-in service's own records until an Eine operator has deleted the user there.</li>
         <li>The provider's technical deletion safeguard for up to seven days. The copy cannot be used in the Eine app.</li>
@@ -95,7 +96,7 @@
       <h2 id="completion">How completion is communicated</h2>
       <p>
         When the account has been found and governed deletion has been carried out, Eine checks that nothing which should have been deleted remains, and confirms the deletion by email.
-        A confirmation is not sent before the deletion has been carried out. No deadline is set, and this page must not be read as a promise of one.
+        A confirmation is not sent before the deletion has been carried out. The proposed processing time is 30 days from verification of the request. It is not yet confirmed, and this page must not be read as a promise until it is.
         A status shown in the app does not replace the email confirmation after the sign-in-service user has been deleted.
       </p>
 
