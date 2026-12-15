@@ -67,7 +67,7 @@
       <h2 id="account">Mitä tilille tapahtuu</h2>
       <p>
         Hallittu poisto poistaa pilvestä Eine-profiilin tiedot, kuten ateriat, tallennetut ateriat, reseptit, profiilitiedot ja hyväksyntätiedot sekä niistä muodostetut ravitsemustulokset.
-        Myös pilvessä olevat varmuuskopiot, hyvinvointitietojen sisältö ja Eine-tilin yhteys kirjautumispalveluun poistetaan.
+        Myös salatut pilvivarmuuskopiotiedostot, laitteiden liitokset ja Eine-tilin kirjautumisyhteys poistetaan.
         Ylläpitäjä poistaa kirjautumispalvelussa (Microsoft Entra External ID) olevan Eine-käyttäjän erillisellä toimella, jolloin sähköpostiosoite poistuu kirjautumispalvelusta.
         Kun Eine-tili poistetaan, myös aktiivinen pilottijäsenyys päättyy. Tunnistettavat pilotin ilmoittautumistiedot poistetaan, ja pilottipaikka vapautuu.
       </p>
@@ -85,26 +85,29 @@
       </p>
 
       <h2 id="retained">Mitä tietoja voi perustellusti jäädä</h2>
-      <p>Jos kohdassa lukee "Päättymispäivää ei ole vielä päätetty", lopullista säilytysaikaa ei ole vielä päätetty. Päätetty säilytysaika kerrotaan tietosuojakäytännössä.</p>
+      <p>Poiston jälkeen Eine säilyttää tietokannassa neljä pientä kirjausta, joissa ei ole ravinto- eikä profiilisisältöä: päättymiskirjauksen, poistotietueen ja tilin otsaketiedon, suostumuksen tarkastusmerkinnän ja pilvivarmuuskopiotiedoston kirjauksen. Yhdellekään niistä ei ole tänään automaattista päättymispäivää. Alla luetellaan myös muut paikat, joihin tietoja voi jäädä. Jos kohdassa lukee "Päättymispäivää ei ole vielä päätetty", lopullista säilytysaikaa ei ole vielä päätetty. Päätetty säilytysaika kerrotaan tietosuojakäytännössä.</p>
       <ul>
         <li>Tälle laitteelle tallennetut paikalliset tiedot. Uloskirjautuminen tai yhteyden katkaiseminen ei poista pilvitietoja, eikä pilvipoisto poista laitteen tietoja. Laitteen tiedot pysyvät laitteella.</li>
-        <li>Hyvinvointisuostumuksen tarkastusmerkintä: todiste siitä, milloin suostumus on annettu ja peruttu. Siinä ei ole hyvinvointitietojen sisältöä. Päättymispäivää ei ole vielä päätetty.</li>
-        <li>Poistopyynnön tekninen kirjaus: operaation tunniste, suljetut tilakoodit ja aikaleimat, ei sisältöä. Kirjaus osoittaa, että pyyntö on vastaanotettu ja toteutettu, ja sen avulla poisto voidaan toteuttaa uudelleen tietokannan palautuksen jälkeen. Päättymispäivää ei ole vielä päätetty.</li>
-        <li>Poistetun tilin tekninen päättymiskirjaus ja tilin otsaketieto: Eine säilyttää tiedon siitä, että pseudonyymi kirjautumistunniste ja Einen sisäinen läpinäkymätön tilitunnus kuuluivat poistettuun tiliin, sekä tilin "poistettu"-tilan. Näin poistetun tilin kirjautuminen ei voi huomaamatta liittyä uudelleen Eineen ja palautettu varmuuskopio voidaan puhdistaa uudelleen. Kirjauksessa ei ole ateria-, hyvinvointi- eikä profiilisisältöä. Kirjausta säilytetään vain niin kauan kuin tilin uudelleenluonti on tarpeen estää. Päättymispäivää ei ole vielä päätetty, ja toistaiseksi kirjauksella ei ole päättymispäivää.</li>
-        <li>Pieni yksityinen ylläpitäjän kirjaus tehdyistä poistoista (operaation tunniste, valmistumispäivä ja kirjautumistunniste). Sitä käytetään vain poiston toteuttamiseen uudelleen, jos tietokanta palautetaan aiempaan ajankohtaan, ja se on tarkoitettu säilytettäväksi vain palautusajan. Päättymispäivää ei ole vielä päätetty.</li>
-        <li>Poistopyyntösi sähköpostiketju (pyyntö, Einen varmennusvastaus ja lopputulos) säilyy tukipostilaatikossa pyynnön käsittelyn ajan ja sen jälkeen riitatilanteiden varalta. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Poistetun tilin päättymiskirjaus (kirjautumistunniste): kirjautumispalvelun pseudonyymi kirjautumistunniste henkilölle, Einen sisäinen läpinäkymätön tilitunnus ja päivämäärä. Siinä ei ole nimeä eikä sähköpostiosoitetta. Näin sama kirjautuminen ei voi avata tiliä uudelleen tai luoda sitä uudelleen, ja palautettu varmuuskopio voidaan puhdistaa uudelleen. Tarkoitus on säilyttää kirjausta vain niin kauan kuin tilin uudelleenluonnin estäminen sitä vaatii. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Poistotietue ja tilin otsaketieto: satunnainen tilitunnus, tila "poistettu", pyynnön ja operaation tunnisteet, suljetut vaihesanat, rivimäärät ja aikaleimat. Tietue osoittaa, että pyyntö on vastaanotettu ja toteutettu, pitää vanhan tilitunnuksen hylättynä ja mahdollistaa poiston toteuttamisen uudelleen tietokannan palautuksen jälkeen. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Hyvinvointisuostumuksen tarkastusmerkintä, jos hyvinvointisuostumus on joskus kirjattu: suostumus- ja käytäntöversiot, sovellusversio, kieli ja aikaleimat. Se on todiste siitä, milloin suostumus on annettu ja peruttu. Siinä ei ole hyvinvointitietojen sisältöä. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Pilvivarmuuskopiotiedoston kirjaus: tieto siitä, että kukin pilvivarmuuskopiotiedosto on ollut olemassa (päivämäärä, koko, tekninen tiedostonimi, skeema, sovellusversio, alusta ja sovelluksen lähettämä tunniste). Kirjaus voi jäädä, vaikka itse tiedosto on poistettu. Siinä ei ole ravinto-, hyvinvointi- eikä profiilisisältöä. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Pieni yksityinen ylläpitäjän kirjaus tehdyistä poistoista (operaation tunniste, valmistumispäivä ja kirjautumistunniste), joka kuuluu Einen poistoprosessin toimintatapaan. Sitä käytetään vain poiston toteuttamiseen uudelleen, jos tietokanta palautetaan aiempaan ajankohtaan, ja se on tarkoitettu säilytettäväksi vain palautusajan. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Poistopyyntösi sähköpostiketju (pyyntö, Einen varmennusvastaus ja lopputulos, lähettäjän sähköpostiosoite) säilyy tukipostilaatikossa pyynnön käsittelyn ajan ja sen jälkeen riitatilanteiden varalta. Ketjua ei poisteta automaattisesti. Päättymispäivää ei ole vielä päätetty.</li>
         <li>Käytetty aktivointikoodin rivi ilman henkilöä. Käytetty koodi pysyy käytettynä.</li>
-        <li>Kirjautumispalvelun (Microsoft Entra External ID) omat tiedot, myös sähköpostiosoite, siihen asti, kunnes ylläpitäjä on poistanut käyttäjän sieltä erillisenä toimena.</li>
-        <li>Palveluntarjoajan tekninen poistoturva enintään seitsemän päivää. Kopiota ei voi käyttää Eine-sovelluksessa.</li>
-        <li>Alustan lokit, varmuuskopiot ja palautuspisteet, joihin poistoprosessi ei ulotu. Tietokannan palautus voi tuoda rivejä takaisin, ja ne poistetaan uudelleen hallitulla toimella.</li>
+        <li>Kirjautumispalvelun (Microsoft Entra External ID) omat tiedot, myös sähköpostiosoite, siihen asti, kunnes ylläpitäjä on poistanut käyttäjän sieltä. Poisto ei ole valmis ennen kuin ylläpitäjä on kirjannut tämän. Microsoft voi pitää poistetun käyttäjän palautettavissa oman määräaikansa ajan. Sitä, koskeeko tämä Einen hakemistoa, ei ole vielä vahvistettu.</li>
+        <li>Pilvivarmuuskopiotiedostot: Azure Blob -palvelun poistosuoja pitää poistetun tiedoston palautettavissa 7 päivää. Poistoa ei merkitä valmiiksi, ennen kuin jokainen tiedosto on varmistettu poistuneeksi sekä aktiivisesta että poistosuojan luettelosta. Kopiota ei voi käyttää Eine-sovelluksessa.</li>
+        <li>Tietokannan varmuuskopiot: Microsoft ylläpitää tietokannan automaattisia varmuuskopioita. Palautus on mahdollinen 7 päivän ajan, ja Microsoft voi säilyttää varmuuskopiotietoja enintään 3 päivää pidempään, joten poistettuja tietoja voi olla Microsoftin hallinnoimissa varmuuskopioissa enintään noin 10 päivää poiston jälkeen. Lisäpäivät eivät pidennä 7 päivän palautusaikaa. Palautus tehdään erilliselle palvelimelle, ja poisto toteutetaan uudelleen ennen kuin palautettua kopiota käytetään.</li>
+        <li>Sovelluslokit: ne sisältävät reittien nimiä ja tilasanoja, eivät tilitunnuksia eivätkä sisältöä. Lokien säilytysaikaa ei ole vahvistettu tähän tekstiin.</li>
       </ul>
-      <p>Poistopyynnön kirjaus, päättymiskirjaus ja tilin otsaketieto sisältävät pseudonyymejä tunnisteita. Ne ovat edelleen henkilötietoja, eikä niitä pidetä anonyymeina tietoina. Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.</p>
+      <p>Päättymiskirjaus, poistotietue, tilin otsaketieto, suostumuksen tarkastusmerkintä ja pilvivarmuuskopiotiedoston kirjaus sisältävät pseudonyymejä tunnisteita. Ne ovat edelleen henkilötietoja, eikä niitä pidetä anonyymeina tietoina. Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.</p>
 
       <h2 id="completion">Miten valmistumisesta kerrotaan</h2>
       <p>
         Eine vastaa ensimmäiseen viestiin 7 päivän kuluessa. Vastauksessa pyydetään varmentamaan, että hallitset kirjautumisosoitetta.
         Kun henkilöllisyys on varmennettu vastauksella, Eine tekee varmennetun poiston ja vahvistaa sen sähköpostilla.
         Tavoitteena on saada poisto valmiiksi 14 päivän kuluessa henkilöllisyyden varmentamisesta. Normaalisti poisto on käsitelty loppuun 30 päivän kuluessa henkilöllisyyden varmentamisesta.
+        Poisto on valmis, kun poistoajo on päättynyt ja jäännöstarkistus ei löydä mitään poistettavaa. Tekniset varmuuskopiot vanhenevat sen jälkeen kohdassa <a href="#retained">Mitä tietoja voi perustellusti jäädä</a> kuvatulla tavalla.
         Jos varmennusta ei ole tehty loppuun 30 päivän kuluessa ensimmäisestä viestistä, pyyntö suljetaan poistamatta mitään, ja sen voi lähettää uudelleen.
       </p>
       <p>

@@ -52,6 +52,8 @@ The script rewrites the marked passages and the state file, and nothing else. Co
 
 The processing times are the same on all four legal pages: a first response within 7 days, a target of completion within 14 days after identity verification, and normal processing completed within 30 days after identity verification. The check pins this wording in both languages.
 
+The retention and backup statements on the deletion pages follow the DISCLOSURE FACTS (DF-1 to DF-9) of the deletion coverage matrix in the backend repository (`docs/operations/EINE_DELETION_COVERAGE_MATRIX_V1.md`). The pages publish only what the matrix marks as implemented or decided: no automatic end date for any retained record today, database backups restorable for 7 days with up to 3 further days stored (about 10 days at most), 7 days of Blob soft delete for cloud backup files, and a backup-file record that can remain after its file is deleted (finding F-1, backend decision pending). Proposed periods (90 days, 12 months, 14-day operator log) are not published until approved and implemented, and `check-site` rejects 90-day and 12-month figures. Retained records are called pseudonymous, never anonymous.
+
 ## Preview
 
 From the repository root:

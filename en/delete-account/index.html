@@ -67,7 +67,7 @@
       <h2 id="account">What happens to the account</h2>
       <p>
         Governed deletion removes from the cloud the protected-profile data, such as meals, saved meals, recipes, profile details and acceptance records, and the nutrition results derived from them.
-        Cloud backups, the content of wellbeing data and the link between the Eine account and the sign-in service are also deleted.
+        Encrypted cloud backup files, device adoptions and the link between the Eine account and the sign-in service are also deleted.
         An Eine operator deletes the Eine user in the sign-in service (Microsoft Entra External ID) by a separate action, which removes the email address from that service.
         When the Eine account is deleted, active pilot membership ends as well. Identifiable pilot enrolment records are deleted, and the pilot place becomes available again.
       </p>
@@ -85,26 +85,29 @@
       </p>
 
       <h2 id="retained">What information may legitimately remain</h2>
-      <p>Where an item says "No end date has been decided yet", the final retention period has not been decided. A decided period will be stated in the privacy policy.</p>
+      <p>After deletion Eine keeps four small records in its database that contain no nutritional or profile content: the retirement record, the deletion record with the account header, the consent audit entry and the backup-file record. None of them has an automatic end date today. The list below also names the other places where data can remain. Where an item says "No end date has been decided yet", the final retention period has not been decided. A decided period will be stated in the privacy policy.</p>
       <ul>
         <li>Local data stored on this device. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device. Data on the device stays on the device.</li>
-        <li>The wellbeing-consent audit entry: proof of when consent was given and withdrawn. It does not contain wellbeing content. No end date has been decided yet.</li>
-        <li>The technical record of the deletion request: an operation identifier, closed status codes and timestamps, no content. It shows that the request was received and carried out, and it allows the deletion to be carried out again after a database restore. No end date has been decided yet.</li>
-        <li>A technical retirement record of the deleted account and the account header: Eine keeps a record that a pseudonymous sign-in identifier and the opaque internal account id belonged to a deleted account, and the account's "deleted" state. This is so that the deleted account's sign-in cannot silently re-attach to Eine and a restored backup can be cleaned again. It contains no meal, wellbeing or profile content. It is kept only for as long as it is needed to prevent the account from being re-created. No end date has been decided yet, and at present the record has none.</li>
-        <li>A small private operator record of completed deletions (operation identifier, completion date and sign-in identifier). It is used only to carry out a deletion again if the database is restored to an earlier point in time, and it is meant to be kept only for the restore window. No end date has been decided yet.</li>
-        <li>The email thread of your deletion request (the request, Eine's verification reply and the outcome) stays in the support mailbox while the request is handled and afterwards for the case of a dispute. No end date has been decided yet.</li>
+        <li>A retirement record of the deleted account (sign-in identifier): the sign-in service's pseudonymous sign-in identifier for the person, Eine's opaque internal account id and the date. It holds no name and no email address. It stops the same sign-in from reopening or re-creating the account, and it allows a restored backup to be cleaned again. The intention is to keep it only for as long as preventing the account from being re-created requires. No end date has been decided yet.</li>
+        <li>The deletion record and the account header: a random account id, the state "deleted", request and operation identifiers, closed step words, row counts and timestamps. The record shows that the request was received and carried out, keeps the old account id refused, and allows the deletion to be carried out again after a database restore. No end date has been decided yet.</li>
+        <li>The wellbeing-consent audit entry, if wellbeing consent was ever recorded: consent and policy versions, app version, language and timestamps. It is proof of when consent was given and withdrawn. It does not contain wellbeing content. No end date has been decided yet.</li>
+        <li>A record of each cloud backup file: that it existed (date, size, technical file name, schema, app version, platform and an identifier the app sent). The record can remain after the file itself has been deleted. It contains no nutrition, wellbeing or profile content. No end date has been decided yet.</li>
+        <li>A small private operator record of completed deletions (operation identifier, completion date and sign-in identifier), which belongs to Eine's deletion operating procedure. It is used only to carry out a deletion again if the database is restored to an earlier point in time, and it is meant to be kept only for the restore window. No end date has been decided yet.</li>
+        <li>The email thread of your deletion request (the request, Eine's verification reply, the outcome and the sender's email address) stays in the support mailbox while the request is handled and afterwards for the case of a dispute. It is not deleted automatically. No end date has been decided yet.</li>
         <li>A used activation-code row with no person attached. A used code stays used.</li>
-        <li>The sign-in service's (Microsoft Entra External ID) own records, including the email address, until an Eine operator has deleted the user there as a separate step.</li>
-        <li>The provider's technical deletion safeguard for up to seven days. The copy cannot be used in the Eine app.</li>
-        <li>Platform logs, backups and restore points that the deletion process does not reach. A database restore can bring rows back, and they are removed again by a governed action.</li>
+        <li>The sign-in service's (Microsoft Entra External ID) own records, including the email address, until an Eine operator has deleted the user there. The deletion is not complete until the operator has recorded this. Microsoft may keep a deleted user recoverable for a period of its own. Whether that applies to Eine's directory has not yet been confirmed.</li>
+        <li>Cloud backup files: Azure Blob soft delete keeps a deleted file recoverable for 7 days. The deletion is not marked complete until each file is confirmed absent from both the active and the soft-deleted listing. The copy cannot be used in the Eine app.</li>
+        <li>Database backups: Microsoft keeps automatic backups of the database. A restore is possible for 7 days, and Microsoft may keep backup data for up to 3 further days, so deleted data can remain in Microsoft-managed backups for up to about 10 days after deletion. The extra days do not extend the 7-day restore window. A restore is made into a separate server, and the deletion is carried out again before the restored copy is used.</li>
+        <li>Application logs: they contain route names and status words, not account identifiers or content. The log retention period has not been confirmed for this text.</li>
       </ul>
-      <p>The deletion-request record, the retirement record and the account header contain pseudonymous identifiers. They are still personal data and are not treated as anonymous data. Eine does not keep an anonymous nutritional history after account deletion.</p>
+      <p>The retirement record, the deletion record, the account header, the consent audit entry and the backup-file record contain pseudonymous identifiers. They are still personal data and are not treated as anonymous data. Eine does not keep an anonymous nutritional history after account deletion.</p>
 
       <h2 id="completion">How completion is communicated</h2>
       <p>
         Eine sends a first response within 7 days. The reply asks you to verify that you control the sign-in address.
         Once your identity has been verified by your reply, Eine carries out the verified deletion and confirms it by email.
         The target is to complete the deletion within 14 days after identity verification. Normal processing is completed within 30 days after identity verification.
+        Deletion is complete when the deletion run has finished and a residual check finds nothing left to delete. Technical backups then age out as described under <a href="#retained">What information may legitimately remain</a>.
         If verification is not completed within 30 days of the first message, the request is closed without deleting anything and can be sent again.
       </p>
       <p>

@@ -185,6 +185,7 @@
       <h2 id="retention">Retention and deletion</h2>
       <p>
         There are at most ten active technical backups, and they are at most 180 days old. The technical deletion safeguard for a deleted cloud copy is at most seven days.
+        In Microsoft-managed database backups, deleted data can remain for up to about 10 days after deletion: a restore is possible for 7 days, and Microsoft may keep backup data for up to 3 further days.
         The retention period for core-service account records is not yet confirmed, and this text must not be read as if that period had already been decided.
       </p>
       <p>
@@ -197,7 +198,7 @@
       </p>
       <p class="proposed">
         <strong>Open decision.</strong>
-        The retention period for the technical record of a deletion request, for the wellbeing-consent audit entry, for the retirement record of the deleted sign-in identifier and the account header, for the small private operator record of completed deletions and for the email thread of a deletion request has not been decided. The proposal is to keep the retirement record for as long as it is needed to stop a deleted account from silently returning. None of them contains the content of meals or wellbeing entries. The records contain pseudonymous identifiers. They are personal data and are not treated as anonymous data. The full list is on <a href="../delete-account/#retained">Account deletion</a>.
+        The retention period for the records kept after deletion (the retirement record of the deleted sign-in identifier, the deletion record and account header, the wellbeing-consent audit entry and the backup-file record), for the small private operator record of completed deletions and for the email thread of a deletion request has not been decided. None of them has an automatic end date today. None of them contains the content of meals or wellbeing entries. The records contain pseudonymous identifiers. They are personal data and are not treated as anonymous data. The full list is on <a href="../delete-account/#retained">Account deletion</a>.
       </p>
 
       <h2 id="rights">Your rights and controls</h2>
@@ -242,7 +243,7 @@
       <h2 id="open-decisions">Open decisions before the text can take effect</h2>
       <ol>
         <li>The retention period for core-service account records.</li>
-        <li>The retention period for the technical deletion record, the retirement record of the deleted account and the account header, the wellbeing-consent audit entry, the private operator record of completed deletions and the email thread of a deletion request.</li>
+        <li>The retention period for the records kept after deletion (retirement record, deletion record and account header, consent audit entry, backup-file record), the private operator record of completed deletions and the email thread of a deletion request.</li>
         <li>Service-provider locations and transfer safeguards. The recorded backend region remains Sweden Central.</li>
         <li>Whether the service is limited to adults. This draft sets no age limit.</li>
         <li>An approved privacy-policy version number and an effective date.</li>

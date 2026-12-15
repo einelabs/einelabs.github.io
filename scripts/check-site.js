@@ -242,10 +242,13 @@ const deletionPhrases = {
     'läpinäkymätön tilitunnus',
     'eikä niitä pidetä anonyymeina tietoina',
     'Poistoprosessi ei vielä kata hyvinvointitietojen pilvitallennusta',
+    'pilvivarmuuskopiotiedoston kirjaus',
+    'enintään noin 10 päivää poiston jälkeen',
+    'pitää poistetun tiedoston palautettavissa 7 päivää',
+    'Palautus tehdään erilliselle palvelimelle',
     'suljetaan poistamatta mitään',
     'ei voida toteuttaa, koska omistusta ei voida varmentaa',
     'Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.',
-    'enintään seitsemän päivää',
     'Laitteen tiedot pysyvät laitteella',
   ],
   'en/delete-account/index.html': [
@@ -259,10 +262,13 @@ const deletionPhrases = {
     'opaque internal account id',
     'are not treated as anonymous data',
     'does not yet cover cloud storage of wellbeing data',
+    'backup-file record',
+    'up to about 10 days after deletion',
+    'Azure Blob soft delete keeps a deleted file recoverable for 7 days',
+    'A restore is made into a separate server',
     'closed without deleting anything',
     'cannot be fulfilled, because ownership cannot be verified',
     'Eine does not keep an anonymous nutritional history after account deletion.',
-    'up to seven days',
     'Data on the device stays on the device',
   ],
 };
@@ -272,11 +278,13 @@ for (const [rel, phrases] of Object.entries(deletionPhrases)) {
 for (const rel of deletionPages) {
   const retainedSection = (htmlByPage[rel].split('id="retained"')[1] || '').split('id="completion"')[0];
   const openEndDates = (retainedSection.match(/(Päättymispäivää ei ole vielä päätetty|No end date has been decided yet)/g) || []).length;
-  if (openEndDates !== 6) {
-    fail(rel + ' must state the open end date once in the introduction and once for each of the five retained records; found ' + openEndDates);
+  if (openEndDates !== 7) {
+    fail(rel + ' must state the open end date once in the introduction and once for each of the six undecided records; found ' + openEndDates);
   }
-  if (/\b\d+\s*(päivää|päivän|days?)\b[^.]*\b(säilyt|retain|kept)/i.test(retainedSection)) {
-    fail(rel + ' states a retention period that has not been decided');
+  for (const item of retainedSection.split('<li>').slice(1)) {
+    if (/(Päättymispäivää ei ole vielä päätetty|No end date has been decided yet)/.test(item) && /\b\d+\s*(päivää|päivän|kuukautta|kuukauden|days?|months?)\b/i.test(item)) {
+      fail(rel + ' gives a number of days or months for a record whose end date is undecided: ' + item.slice(0, 60));
+    }
   }
 }
 
@@ -328,6 +336,9 @@ for (const [rel, lang] of [
   for (const n of numbers) if (!['7', '14', '30'].includes(n)) fail(rel + ' unexpected timeline number ' + n);
 }
 for (const rel of legal) {
+  if (/\b(90|12)\s*(päivää|päivän|kuukautta|kuukauden|days|months)\b/i.test(htmlByPage[rel])) {
+    fail(rel + ' publishes a proposed retention period (90 days or 12 months) that is not approved');
+  }
   const contradictory = [
     /Vasteaikaa ei ole päätetty/i,
     /No response time has been decided/i,
