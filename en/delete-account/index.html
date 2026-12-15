@@ -78,6 +78,9 @@
         Eine does not currently keep anonymous nutrition or wellbeing histories, and deletion does not leave such a dataset behind.
       </p>
       <p>
+        Deleting the cloud account and the local copy on your phone are different things. The food diary and wellbeing entries on your phone stay there as your own copy after the cloud account is deleted. The app does not remove them merely because deletion was requested. After the cloud account is deleted the app signs you out, removes the stored sign-in credentials and the device link, and no longer synchronises anything. You can export the local data to a file, or erase it from the phone separately.
+      </p>
+      <p>
         Cloud storage of wellbeing data is not switched on in Eine's pilot, so no wellbeing history is held in the cloud. The deletion process does not yet cover cloud storage of wellbeing data, and it will be extended to cover it before that storage is switched on.
       </p>
       <p>
@@ -85,9 +88,9 @@
       </p>
 
       <h2 id="retained">What information may legitimately remain</h2>
-      <p>After deletion Eine keeps four small records in its database that contain no nutritional or profile content: the retirement record, the deletion record with the account header, the consent audit entry and the backup-file record. None of them has an automatic end date today. The list below also names the other places where data can remain. Where an item says "No end date has been decided yet", the final retention period has not been decided. A decided period will be stated in the privacy policy.</p>
+      <p>After deletion Eine keeps four small records in its database that contain no nutritional or profile content: the retirement record, the deletion record with the account header, the consent audit entry (only if consent was ever granted) and the backup-file record. The wellbeing service also keeps one small security record with a random account id, counters and closed state words, and no wellbeing values; it stops deleted data from coming back. None of them has an automatic end date today. The list below also names the other places where data can remain. Where an item says "No end date has been decided yet", the final retention period has not been decided. A decided period will be stated in the privacy policy.</p>
       <ul>
-        <li>Local data stored on this device. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device. Data on the device stays on the device.</li>
+        <li>Local data stored on this device: the food diary and wellbeing entries stay on your phone only as your own offline copy. They do not synchronise to the deleted account, and you can export them to a file or erase them in the app or by uninstalling the app. Eine does not control this copy and cannot restore it. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device. Data on the device stays on the device.</li>
         <li>A retirement record of the deleted account (sign-in identifier): the sign-in service's pseudonymous sign-in identifier for the person, Eine's opaque internal account id and the date. It holds no name and no email address. It stops the same sign-in from reopening or re-creating the account, and it allows a restored backup to be cleaned again. The intention is to keep it only for as long as preventing the account from being re-created requires. No end date has been decided yet.</li>
         <li>The deletion record and the account header: a random account id, the state "deleted", request and operation identifiers, closed step words, row counts and timestamps. The record shows that the request was received and carried out, keeps the old account id refused, and allows the deletion to be carried out again after a database restore. No end date has been decided yet.</li>
         <li>The wellbeing-consent audit entry, if wellbeing consent was ever recorded: consent and policy versions, app version, language and timestamps. It is proof of when consent was given and withdrawn. It does not contain wellbeing content. No end date has been decided yet.</li>

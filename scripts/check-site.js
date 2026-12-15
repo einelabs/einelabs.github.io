@@ -250,6 +250,8 @@ const deletionPhrases = {
     'ei voida toteuttaa, koska omistusta ei voida varmentaa',
     'Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.',
     'Laitteen tiedot pysyvät laitteella',
+    'säilyvät puhelimessa sinun omana kopionasi',
+    '(vain jos suostumus on joskus annettu)',
   ],
   'en/delete-account/index.html': [
     'Eine Labs Oy',
@@ -270,6 +272,8 @@ const deletionPhrases = {
     'cannot be fulfilled, because ownership cannot be verified',
     'Eine does not keep an anonymous nutritional history after account deletion.',
     'Data on the device stays on the device',
+    'stay there as your own copy',
+    '(only if consent was ever granted)',
   ],
 };
 for (const [rel, phrases] of Object.entries(deletionPhrases)) {
