@@ -146,11 +146,37 @@ if (!index.includes('href="delete-account/">Tilin poistaminen</a>')) fail('Finni
 if (/name="robots"\s+content="[^"]*noindex/i.test(index)) fail('landing page must stay indexable');
 
 const legal = pages.slice(1);
-for (const rel of legal) {
+const privacyPages = ['privacy/index.html', 'en/privacy/index.html'];
+const deletionPages = ['delete-account/index.html', 'en/delete-account/index.html'];
+for (const rel of privacyPages) {
   const html = htmlByPage[rel];
   if (!html.includes('id="draft-notice"')) fail(rel + ' missing draft notice');
   if (!html.includes('class="review-banner"')) fail(rel + ' missing review banner');
   if (!/name="robots"\s+content="noindex"/i.test(html)) fail(rel + ' legal draft must stay noindex until publication is approved');
+}
+
+for (const rel of deletionPages) {
+  const html = htmlByPage[rel];
+  if (html.includes('id="draft-notice"')) fail(rel + ' is publication-ready and must not carry a draft notice');
+  if (html.includes('review-banner')) fail(rel + ' is publication-ready and must not carry a review banner');
+  if (/name="robots"[^>]*noindex/i.test(html)) fail(rel + ' is publication-ready and must not be noindex');
+  if (/\((luonnos|draft)\)/i.test(html)) fail(rel + ' title or text still marks the page as a draft');
+  if (/julkaisuehdokas|publication candidate/i.test(html)) fail(rel + ' still carries a publication-candidate line');
+  const notActivated = [
+    /ei ole aktivoitu/i,
+    /is not activated/i,
+    /not activated in production/i,
+    /have not been applied/i,
+    /ei ole otettu käyttöön/i,
+    /ei ole aktivoitu tuotannossa/i,
+    /\b0022\b/,
+    /\b0023\b/,
+    /Google Play(hin)?\b/,
+  ];
+  for (const pattern of notActivated) {
+    if (pattern.test(html)) fail(rel + ' contains unpublishable wording: ' + pattern);
+  }
+  if (!/<h1>[^<]+<\/h1>/.test(html)) fail(rel + ' h1 missing');
 }
 
 sameList('Finnish privacy', headingIds(htmlByPage['privacy/index.html']), privacyIds);
@@ -182,16 +208,63 @@ requirePhrase('privacy/index.html', 'ei säilytä tällä hetkellä anonymisoitu
 requirePhrase('en/privacy/index.html', 'does not currently keep anonymous');
 requirePhrase('privacy/index.html', '180');
 requirePhrase('en/privacy/index.html', '180');
-requirePhrase('delete-account/index.html', 'ei ole aktivoitu');
-requirePhrase('en/delete-account/index.html', 'is not activated');
 requirePhrase('delete-account/index.html', 'Eine-tilin poisto');
 requirePhrase('en/delete-account/index.html', 'Eine account deletion');
 requirePhrase('delete-account/index.html', 'henkilötunnusta');
 requirePhrase('en/delete-account/index.html', 'personal identity number');
-requirePhrase('delete-account/index.html', 'ei ole otettu käyttöön tuotannossa');
-requirePhrase('en/delete-account/index.html', 'have not been applied');
 requirePhrase('delete-account/index.html', 'ei säilytä tällä hetkellä anonymisoitua');
 requirePhrase('en/delete-account/index.html', 'does not currently keep anonymous');
+
+const deletionPhrases = {
+  'delete-account/index.html': [
+    'Eine Labs Oy',
+    'support@einelabs.com',
+    'mailto:support@einelabs.com?subject=Eine-tilin%20poisto',
+    '"Eine-tilin poisto"',
+    'Asetukset, Hallinnoi tiliä, Poistopyyntö',
+    'vastaa ensimmäiseen viestiin 7 päivän kuluessa',
+    '30 päivän kuluessa',
+    'tavoite 14 päivää',
+    'Microsoft Entra External ID',
+    'päättymiskirjaus',
+    'pseudonyymi kirjautumistunniste',
+    'läpinäkymätön tilitunnus',
+    'kunnes määräaika on päätetty; määräaika kerrotaan tietosuojakäytännössä ennen julkista lanseerausta',
+    'suljetaan poistamatta mitään',
+    'ei voida toteuttaa, koska omistusta ei voida varmentaa',
+    'Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.',
+    'enintään seitsemän päivää',
+    'Laitteen tiedot pysyvät laitteella',
+  ],
+  'en/delete-account/index.html': [
+    'Eine Labs Oy',
+    'support@einelabs.com',
+    'mailto:support@einelabs.com?subject=Eine%20account%20deletion',
+    '"Eine account deletion"',
+    'Settings, Manage account, Deletion request',
+    'answers the first message within 7 days',
+    '30 days',
+    'target: 14 days',
+    'Microsoft Entra External ID',
+    'retirement record',
+    'pseudonymous sign-in identifier',
+    'opaque internal account id',
+    'until a fixed period is set; the period will be stated in the privacy policy before public launch',
+    'closed without deleting anything',
+    'cannot be fulfilled, because ownership cannot be verified',
+    'Eine does not keep an anonymous nutritional history after account deletion.',
+    'up to seven days',
+    'Data on the device stays on the device',
+  ],
+};
+for (const [rel, phrases] of Object.entries(deletionPhrases)) {
+  for (const phrase of phrases) requirePhrase(rel, phrase);
+}
+for (const rel of deletionPages) {
+  const retainedSection = (htmlByPage[rel].split('id="retained"')[1] || '').split('id="completion"')[0];
+  const fixedPeriodLines = (retainedSection.match(/(kunnes määräaika on päätetty|until a fixed period is set)/g) || []).length;
+  if (fixedPeriodLines !== 2) fail(rel + ' must state the open retention period for exactly the two technical records');
+}
 
 const banned = [
   [/anonymisointi on käytössä/i, 'claims anonymization is in operation as a positive statement'],
