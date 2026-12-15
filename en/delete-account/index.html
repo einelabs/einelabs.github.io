@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Account deletion (draft) – eine</title>
-  <meta name="description" content="How to request deletion of an Eine account and the data linked to it. This page is not published." />
-  <meta name="robots" content="noindex" />
+  <title>Account deletion – Eine, Eine Labs Oy</title>
+  <meta name="description" content="Eine app by Eine Labs Oy: how to request deletion of your Eine account and the data linked to it, without reinstalling the app." />
   <link rel="stylesheet" href="../../styles.css" />
 </head>
 <body>
@@ -26,24 +25,26 @@
   <main id="content" class="legal-main">
     <article class="container narrow">
       <h1>Account deletion</h1>
-      <p class="legal-meta">Publication candidate of 9 December 2026. This page is not a form and it does not delete an account by itself.</p>
-      <div class="review-banner" id="draft-notice">
-        <strong>Publication safeguard. This page is not published and it is not in force.</strong>
-        Account deletion is implemented in source and is not activated in production. Changes 0022 and 0023 have not been applied in production. Do not link this page from Google Play until activation, the migrations and verification are complete. The privacy policy is on <a href="../privacy/">Privacy policy</a>. That page is also a draft.
-      </div>
-
-      <p>
-        You can request deletion of your Eine account and the personal data linked to it in the app or by email, even if the app is not installed.
-        The page has no form. A request does not collect a nutritional history, an identity document or other unnecessary information.
-        Eine does not offer a way to donate data for retention after account deletion.
-      </p>
+      <p class="legal-meta">App <strong>Eine</strong>, developer <strong>Eine Labs Oy</strong>. This page explains how to request deletion of your Eine account and the data linked to it.</p>
 
       <h2 id="request">How to request deletion</h2>
-      <p>A request can be made in either way:</p>
+      <p>A request can be made in either way. You do not need to reinstall the app.</p>
       <ul>
-        <li>In the app: Settings, Manage account, Deletion request. The request comes from the signed-in account.</li>
-        <li>By email to <a href="mailto:support@einelabs.com">support@einelabs.com</a> from the address you use to sign in to Eine. Use the subject "Eine account deletion". Do not put other information in the message.</li>
+        <li>
+          By email: write to <a href="mailto:support@einelabs.com?subject=Eine%20account%20deletion">support@einelabs.com</a> from the address you use to sign in to Eine. Use the subject "Eine account deletion". Do not put other information in the message.
+        </li>
+        <li>
+          In the app: Settings, Manage account, Deletion request. The request comes from the signed-in account.
+        </li>
       </ul>
+      <p>
+        <a href="mailto:support@einelabs.com?subject=Eine%20account%20deletion">Write a deletion request by email</a>. The subject is prefilled as "Eine account deletion".
+        Eine answers the first message within 7 days. A verified deletion is carried out and confirmed by email within 30 days of receiving the verified request (target: 14 days). See <a href="#completion">How completion is communicated</a> for details.
+      </p>
+      <p>
+        The page has no form and does not delete an account by itself. A request does not collect a nutritional history, an identity document or other unnecessary information.
+        Eine does not offer a way to donate data for retention after account deletion.
+      </p>
 
       <h2 id="verification">How account ownership is verified</h2>
       <p>
@@ -51,6 +52,7 @@
         Eine replies and asks you to answer from the same address with the short phrase in the reply.
         Eine does not ask for your name, a personal identity number, photos or the content of the account.
         Eine answers requests in the same way and does not say whether the address has an Eine account.
+        A request from a different address than the sign-in address cannot be fulfilled, because ownership cannot be verified.
         A request made in the app comes from the signed-in account, and you confirm it in the app before it is sent.
       </p>
 
@@ -65,7 +67,7 @@
       <p>
         Governed deletion removes from the cloud the protected-profile data, such as meals, saved meals, recipes, profile details and acceptance records, and the nutrition results derived from them.
         Cloud backups, the content of wellbeing data and the link between the Eine account and the sign-in service are also deleted.
-        An Eine operator deletes the Eine user in the sign-in service by a separate action, which removes the email address from that service.
+        An Eine operator deletes the Eine user in the sign-in service (Microsoft Entra External ID) by a separate action, which removes the email address from that service.
         When the Eine account is deleted, active pilot membership ends as well. Identifiable pilot enrolment records are deleted, and the pilot place becomes available again.
       </p>
 
@@ -73,7 +75,6 @@
       <p>
         The meal history and the wellbeing history are deleted. They are not kept in identifiable form.
         Eine does not currently keep anonymous nutrition or wellbeing histories, and deletion does not leave such a dataset behind.
-        Neither candidate method is approved for retention, and neither is in operation.
       </p>
       <p>
         Withdrawing consent without deleting the account is a different action. It removes wellbeing history in the cloud from the active systems. That action does not leave an anonymous history either.
@@ -82,11 +83,12 @@
       <h2 id="retained">What information may legitimately remain</h2>
       <p>A retention period is not decided unless one is stated below.</p>
       <ul>
-        <li>Local data stored on this device. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device.</li>
+        <li>Local data stored on this device. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device. Data on the device stays on the device.</li>
         <li>The wellbeing-consent audit entry. It does not contain wellbeing content.</li>
-        <li>The technical record of the deletion request: closed status codes and counts, no content.</li>
+        <li>The technical record of the deletion request: closed status codes and counts, no content. Retention: until a fixed period is set; the period will be stated in the privacy policy before public launch.</li>
+        <li>A technical retirement record of the deleted account: Eine keeps a record that a pseudonymous sign-in identifier and the opaque internal account id belonged to a deleted account. This is so that the deleted account's sign-in cannot silently re-attach to Eine and a restored backup can be cleaned again. It contains no meal, wellbeing or profile content. Retention: until a fixed period is set; the period will be stated in the privacy policy before public launch.</li>
         <li>A used activation-code row with no person attached. A used code stays used.</li>
-        <li>The sign-in service's own records until an Eine operator has deleted the user there.</li>
+        <li>The sign-in service's (Microsoft Entra External ID) own records, including the email address, until an Eine operator has deleted the user there as a separate step.</li>
         <li>The provider's technical deletion safeguard for up to seven days. The copy cannot be used in the Eine app.</li>
         <li>Platform logs, backups and restore points that the deletion process does not reach. A database restore can bring rows back, and they are removed again by a governed action.</li>
       </ul>
@@ -94,8 +96,14 @@
 
       <h2 id="completion">How completion is communicated</h2>
       <p>
+        Eine answers the first message within 7 days. The reply asks you to verify that you control the sign-in address.
+        Once ownership has been verified by your reply, Eine carries out the verified deletion and confirms it by email within 30 days of receiving the verified request. The target is 14 days.
+        The period starts when ownership of the sign-in address has been verified by the reply.
+        If verification is not completed within 30 days of the first message, the request is closed without deleting anything and can be sent again.
+      </p>
+      <p>
         When the account has been found and governed deletion has been carried out, Eine checks that nothing which should have been deleted remains, and confirms the deletion by email.
-        A confirmation is not sent before the deletion has been carried out. No deadline is set, and this page must not be read as a promise of one.
+        A confirmation is not sent before the deletion has been carried out.
         A status shown in the app does not replace the email confirmation after the sign-in-service user has been deleted.
       </p>
 
@@ -118,7 +126,7 @@
         <a href="../privacy/">Privacy policy</a>
         <a href="./" aria-current="page">Account deletion</a>
       </nav>
-      <div class="footer-note">Draft. The deletion process is not activated.</div>
+      <div class="footer-note">Eine Labs Oy. Account deletion requests: support@einelabs.com.</div>
     </div>
   </footer>
 </body>
