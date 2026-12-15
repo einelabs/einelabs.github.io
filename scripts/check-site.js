@@ -317,12 +317,16 @@ const timeline = {
     'poisto valmiiksi 14 päivän kuluessa henkilöllisyyden varmentamisesta',
     '30 päivän kuluessa henkilöllisyyden varmentamisesta',
     'Nämä ovat Einen palvelulupauksia. Ne eivät rajoita lakisääteisiä oikeuksiasi.',
+    '12 artiklan 3 kohdan mukaan',
+    'enintään kahdella kuukaudella',
   ],
   en: [
     'Eine sends a first response within 7 days',
     'complete the deletion within 14 days after identity verification',
     'within 30 days after identity verification',
     "These are Eine's service commitments. They do not limit your statutory rights.",
+    'Article 12(3) of the GDPR',
+    'up to two further months',
   ],
 };
 for (const [rel, lang] of [
