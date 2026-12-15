@@ -191,11 +191,13 @@
         Tilin ja siihen liittyvien henkilötietojen poisto kuvataan sivulla <a href="../delete-account/">Tilin poistaminen</a>.
         Eine ei tarjoa mahdollisuutta luovuttaa tietoja säilytettäväksi tilin poiston jälkeen.
         Eine ei säilytä tällä hetkellä anonymisoitua ravintohistoriaa tilin poiston jälkeen.
-        Poistosivun julkaisu odottaa, että hallittu poisto on otettu käyttöön ja tarkistettu. Sitä ei ole aktivoitu tuotannossa.
+        <!--activation:privacy-retention-->
+        Poistoa pyydetään sähköpostilla. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä.
+        <!--/activation:privacy-retention-->
       </p>
       <p class="proposed">
         <strong>Avoin päätös.</strong>
-        Poistopyynnön teknisen kirjauksen, hyvinvointisuostumuksen tarkastusmerkinnän ja poistetun kirjautumistunnisteen merkinnän säilytysaikaa ei ole päätetty. Ehdotus on, että tunnisteen merkintä säilyy toistaiseksi, jotta poistettu tili ei voi palata huomaamatta. Mikään niistä ei sisällä aterioiden tai hyvinvointimerkintöjen sisältöä.
+        Poistopyynnön teknisen kirjauksen, hyvinvointisuostumuksen tarkastusmerkinnän, poistetun kirjautumistunnisteen päättymiskirjauksen ja tilin otsaketiedon, ylläpitäjän pienen poistokirjauksen sekä poistopyynnön sähköpostiketjun säilytysaikaa ei ole päätetty. Ehdotus on, että päättymiskirjaus säilyy niin kauan kuin tarvitaan estämään poistetun tilin huomaamaton paluu. Mikään niistä ei sisällä aterioiden tai hyvinvointimerkintöjen sisältöä. Kirjaukset sisältävät pseudonyymejä tunnisteita. Ne ovat henkilötietoja, eikä niitä pidetä anonyymeina tietoina. Täydellinen luettelo on sivulla <a href="../delete-account/#retained">Tilin poistaminen</a>.
       </p>
 
       <h2 id="rights">Oikeutesi ja hallintakeinot</h2>
@@ -205,14 +207,20 @@
         <li>keskeyttää tulevan pilvisiirron</li>
         <li>viedä tietosi. Eine erottaa teknisen varmuuskopion, ymmärrettävän siirrettävän viennin ja laajemman tietopyynnön. Paikallinen vienti toimii ilman hyvinvointitietojen pilviosallistumista.</li>
         <li>peruuttaa hyvinvointisuostumuksen</li>
-        <li>pyytää suojatun profiilin poistoa. Pyyntö ei ole vielä käytettävissä sovelluksessa. Katso <a href="../delete-account/">Tilin poistaminen</a>.</li>
+        <!--activation:privacy-rights-->
+        <li>pyytää suojatun profiilin poistoa sähköpostilla. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä. Katso <a href="../delete-account/">Tilin poistaminen</a>.</li>
+        <!--/activation:privacy-rights-->
         <li>ottaa yhteyttä osoitteeseen <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
       </ul>
       <p class="proposed">
         <strong>Ehdotus, vaatii tarkastuksen.</strong>
         Voit pyytää pääsyä tietoihin, niiden oikaisua, poistoa, käsittelyn rajoittamista, vastustamista tai siirtoa samasta osoitteesta.
         Voit myös tehdä valituksen Tietosuojavaltuutetun toimistolle, <a href="https://tietosuoja.fi/">tietosuoja.fi</a>.
-        Vasteaikaa ei ole päätetty, eikä tätä kappaletta saa lukea lupauksena määräajasta.
+      </p>
+      <p>
+        Tilin poistopyynnön käsittelyajat ovat samat kuin sivulla <a href="../delete-account/#completion">Tilin poistaminen</a>. Eine vastaa ensimmäiseen viestiin 7 päivän kuluessa. Tavoitteena on saada poisto valmiiksi 14 päivän kuluessa henkilöllisyyden varmentamisesta. Normaalisti poisto on käsitelty loppuun 30 päivän kuluessa henkilöllisyyden varmentamisesta.
+        Nämä ovat Einen palvelulupauksia. Ne eivät rajoita lakisääteisiä oikeuksiasi. Jos tietosuojalaki asettaa tietylle pyynnölle toisen määräajan, Eine noudattaa lakia ja kertoo syyn vastauksessaan.
+        Muissa oikeuksien käyttöä koskevissa pyynnöissä Eine noudattaa tietosuojalain määräaikoja.
       </p>
 
       <h2 id="security">Tietoturva ja pääsy</h2>
@@ -234,10 +242,10 @@
       <h2 id="open-decisions">Avoimet päätökset ennen voimaantuloa</h2>
       <ol>
         <li>Ydinpalvelun tilitietojen säilytysaika.</li>
-        <li>Poistopyynnön teknisen kirjauksen ja hyvinvointisuostumuksen tarkastusmerkinnän säilytysaika.</li>
+        <li>Poistopyynnön teknisen kirjauksen, poistetun tilin päättymiskirjauksen ja tilin otsaketiedon, hyvinvointisuostumuksen tarkastusmerkinnän, ylläpitäjän poistokirjauksen ja poistopyynnön sähköpostiketjun säilytysaika.</li>
         <li>Palveluntarjoajien sijainnit ja siirtosuojaimet. Palvelimen kirjatuksi alueeksi jää Sweden Central.</li>
         <li>Se, rajataanko palvelu aikuisille. Ikärajaa ei ole tässä luonnoksessa asetettu.</li>
-        <li>Hyväksytty tietosuojakäytännön versionumero ja voimaantulopäivä. Julkaisu odottaa myös, että tilin poisto on otettu käyttöön ja tarkistettu.</li>
+        <li>Hyväksytty tietosuojakäytännön versionumero ja voimaantulopäivä.</li>
       </ol>
     </article>
   </main>

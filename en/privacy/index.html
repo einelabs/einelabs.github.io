@@ -191,11 +191,13 @@
         Deletion of the account and the personal data linked to it is described on <a href="../delete-account/">Account deletion</a>.
         Eine does not offer a way to donate data for retention after account deletion.
         Eine does not currently keep anonymous nutritional histories after account deletion.
-        Publication of the deletion page waits until governed deletion has been activated and verified. It is not activated in production.
+        <!--activation:privacy-retention-->
+        Deletion is requested by email. Requesting deletion inside the app is not available yet.
+        <!--/activation:privacy-retention-->
       </p>
       <p class="proposed">
         <strong>Open decision.</strong>
-        The retention period for the technical record of a deletion request, for the wellbeing-consent audit entry and for the record of the deleted sign-in identifier has not been decided. The proposal is to keep the identifier record indefinitely so that a deleted account cannot silently return. None of them contains the content of meals or wellbeing entries.
+        The retention period for the technical record of a deletion request, for the wellbeing-consent audit entry, for the retirement record of the deleted sign-in identifier and the account header, for the small private operator record of completed deletions and for the email thread of a deletion request has not been decided. The proposal is to keep the retirement record for as long as it is needed to stop a deleted account from silently returning. None of them contains the content of meals or wellbeing entries. The records contain pseudonymous identifiers. They are personal data and are not treated as anonymous data. The full list is on <a href="../delete-account/#retained">Account deletion</a>.
       </p>
 
       <h2 id="rights">Your rights and controls</h2>
@@ -205,14 +207,20 @@
         <li>stop future cloud transfer</li>
         <li>export your data. Eine distinguishes a technical backup, an understandable portable export and a broader data-access request. Local export works without wellbeing cloud participation.</li>
         <li>withdraw wellbeing consent</li>
-        <li>request deletion of the protected profile. That request is not yet available in the app. See <a href="../delete-account/">Account deletion</a>.</li>
+        <!--activation:privacy-rights-->
+        <li>request deletion of the protected profile by email. Requesting deletion inside the app is not available yet. See <a href="../delete-account/">Account deletion</a>.</li>
+        <!--/activation:privacy-rights-->
         <li>contact <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
       </ul>
       <p class="proposed">
         <strong>Proposal, requires review.</strong>
         You can ask for access, rectification, erasure, restriction, objection or portability at the same address.
         You can also lodge a complaint with the Office of the Data Protection Ombudsman in Finland, <a href="https://tietosuoja.fi/">tietosuoja.fi</a>.
-        No response time has been decided, and this paragraph must not be read as a promise of a deadline.
+      </p>
+      <p>
+        The processing times for an account deletion request are the same as on <a href="../delete-account/#completion">Account deletion</a>. Eine sends a first response within 7 days. The target is to complete the deletion within 14 days after identity verification. Normal processing is completed within 30 days after identity verification.
+        These are Eine's service commitments. They do not limit your statutory rights. If data-protection law sets a different time limit for a particular request, Eine follows the law and gives the reason in its reply.
+        For other requests to exercise your rights, Eine follows the time limits in data-protection law.
       </p>
 
       <h2 id="security">Security and access restrictions</h2>
@@ -234,10 +242,10 @@
       <h2 id="open-decisions">Open decisions before the text can take effect</h2>
       <ol>
         <li>The retention period for core-service account records.</li>
-        <li>The retention period for the technical deletion record and for the wellbeing-consent audit entry.</li>
+        <li>The retention period for the technical deletion record, the retirement record of the deleted account and the account header, the wellbeing-consent audit entry, the private operator record of completed deletions and the email thread of a deletion request.</li>
         <li>Service-provider locations and transfer safeguards. The recorded backend region remains Sweden Central.</li>
         <li>Whether the service is limited to adults. This draft sets no age limit.</li>
-        <li>An approved privacy-policy version number and an effective date. Publication also waits until account deletion has been activated and verified.</li>
+        <li>An approved privacy-policy version number and an effective date.</li>
       </ol>
     </article>
   </main>

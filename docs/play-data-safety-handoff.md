@@ -31,7 +31,7 @@ Google's Data safety form treats a transfer to a service provider that processes
 | Play question | Answer while deletion is off | Answer after activation and verification |
 | --- | --- | --- |
 | Do you provide a way for users to request that their data is deleted? | No. | Yes, only after the migrations are applied, the backend and app switches are on, and a rehearsal has verified completion. |
-| Account deletion URL | Leave empty. Do not submit the draft URL. | The public page, after the publication safeguard is removed and the URL is reachable over HTTPS without a login. |
+| Account deletion URL | Leave empty. Do not submit a URL that is not yet merged to `main`. | The public page (`/delete-account/`), once the publication pull request is merged and the URL is reachable over HTTPS without a login. |
 | In-app deletion path | Built and switched off. The app says deletion is not yet available in this version. | Settings, Manage account, Deletion request, plus the web page. |
 
 Publishing the website draft does not change the "No".
@@ -47,7 +47,7 @@ Publishing the website draft does not change the "No".
 ## Inconsistencies with the website policy
 
 - The website contact is `support@einelabs.com`. The app still shows `support@einelabs.fi`. Fix the app string before external participants rely on it.
-- The website describes deletion as the operating process and keeps a publication banner because deletion is not activated. Play must say deletion is not offered until that banner can come off.
+- The website deletion pages have a `before` and an `after` publication state (see `README.md`). Play must say deletion is not offered until backend deletion is activated and verified, the pages are merged and reachable, and, for the in-app path, the app build that offers it is available.
 - The website states the contractual model for the core service and consent 1.1 for wellbeing. The in-app notice still says no privacy notice is in force and does not link a URL. Add the link only after the approved URL is published.
-- Core-account retention and the audit-record retention periods are still unset. The form does not ask for them. The policy must keep saying they are not decided.
+- Core-account retention and the audit-record retention periods are still unset. The form does not ask for them. The policy must keep saying that no end date has been decided. The processing times (7, 14 and 30 days) are decided and are identical on the website pages.
 - Country, language and time zone were listed in the earlier draft as possible profile fields. Confirm each field against the profile that actually syncs before ticking "Other personal info". The approved profile description used here is birth year, sex, optional height and optional initial weight.

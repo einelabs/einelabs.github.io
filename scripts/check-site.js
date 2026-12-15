@@ -6,9 +6,12 @@
  */
 const fs = require('fs');
 const path = require('path');
+const activation = require('./activation-states');
 
 const root = path.resolve(__dirname, '..');
 const errors = [];
+const warnings = [];
+const strict = process.argv.includes('--strict');
 
 const pages = [
   'index.html',
@@ -49,6 +52,10 @@ const deletionIds = [
 
 function fail(message) {
   errors.push(message);
+}
+
+function warn(message) {
+  warnings.push(message);
 }
 
 function read(rel) {
@@ -99,7 +106,15 @@ function localTarget(fromRel, href) {
   if (looksDirectory || (fs.existsSync(target) && fs.statSync(target).isDirectory())) {
     target = path.join(target, 'index.html');
   }
-  if (!fs.existsSync(target)) fail(fromRel + ' broken link ' + href + ' -> ' + path.relative(root, target));
+  if (!fs.existsSync(target)) {
+    fail(fromRel + ' broken link ' + href + ' -> ' + path.relative(root, target));
+    return target;
+  }
+  const fragment = href.includes('#') ? href.split('#')[1] : '';
+  if (fragment && target.endsWith('.html')) {
+    const targetHtml = fs.readFileSync(target, 'utf8');
+    if (!ids(targetHtml).includes(fragment)) fail(fromRel + ' link ' + href + ' has no anchor #' + fragment + ' in ' + path.relative(root, target));
+  }
   return target;
 }
 
@@ -221,15 +236,12 @@ const deletionPhrases = {
     'support@einelabs.com',
     'mailto:support@einelabs.com?subject=Eine-tilin%20poisto',
     '"Eine-tilin poisto"',
-    'Asetukset, Hallinnoi tiliä, Poistopyyntö',
-    'vastaa ensimmäiseen viestiin 7 päivän kuluessa',
-    '30 päivän kuluessa',
-    'tavoite 14 päivää',
     'Microsoft Entra External ID',
     'päättymiskirjaus',
     'pseudonyymi kirjautumistunniste',
     'läpinäkymätön tilitunnus',
-    'kunnes määräaika on päätetty; määräaika kerrotaan tietosuojakäytännössä ennen julkista lanseerausta',
+    'eikä niitä pidetä anonyymeina tietoina',
+    'Poistoprosessi ei vielä kata hyvinvointitietojen pilvitallennusta',
     'suljetaan poistamatta mitään',
     'ei voida toteuttaa, koska omistusta ei voida varmentaa',
     'Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.',
@@ -241,15 +253,12 @@ const deletionPhrases = {
     'support@einelabs.com',
     'mailto:support@einelabs.com?subject=Eine%20account%20deletion',
     '"Eine account deletion"',
-    'Settings, Manage account, Deletion request',
-    'answers the first message within 7 days',
-    '30 days',
-    'target: 14 days',
     'Microsoft Entra External ID',
     'retirement record',
     'pseudonymous sign-in identifier',
     'opaque internal account id',
-    'until a fixed period is set; the period will be stated in the privacy policy before public launch',
+    'are not treated as anonymous data',
+    'does not yet cover cloud storage of wellbeing data',
     'closed without deleting anything',
     'cannot be fulfilled, because ownership cannot be verified',
     'Eine does not keep an anonymous nutritional history after account deletion.',
@@ -262,8 +271,13 @@ for (const [rel, phrases] of Object.entries(deletionPhrases)) {
 }
 for (const rel of deletionPages) {
   const retainedSection = (htmlByPage[rel].split('id="retained"')[1] || '').split('id="completion"')[0];
-  const fixedPeriodLines = (retainedSection.match(/(kunnes määräaika on päätetty|until a fixed period is set)/g) || []).length;
-  if (fixedPeriodLines !== 2) fail(rel + ' must state the open retention period for exactly the two technical records');
+  const openEndDates = (retainedSection.match(/(Päättymispäivää ei ole vielä päätetty|No end date has been decided yet)/g) || []).length;
+  if (openEndDates !== 6) {
+    fail(rel + ' must state the open end date once in the introduction and once for each of the five retained records; found ' + openEndDates);
+  }
+  if (/\b\d+\s*(päivää|päivän|days?)\b[^.]*\b(säilyt|retain|kept)/i.test(retainedSection)) {
+    fail(rel + ' states a retention period that has not been decided');
+  }
 }
 
 const banned = [
@@ -287,10 +301,107 @@ if (!htmlByPage['en/privacy/index.html'].includes('lang="en"')) fail('English pr
 if (!htmlByPage['delete-account/index.html'].includes('lang="fi"')) fail('Finnish deletion lang');
 if (!htmlByPage['en/delete-account/index.html'].includes('lang="en"')) fail('English deletion lang');
 
+
+// Service commitments (PD-DEL-1) must read the same on all four legal pages.
+const timeline = {
+  fi: [
+    'Eine vastaa ensimmäiseen viestiin 7 päivän kuluessa',
+    'poisto valmiiksi 14 päivän kuluessa henkilöllisyyden varmentamisesta',
+    '30 päivän kuluessa henkilöllisyyden varmentamisesta',
+    'Nämä ovat Einen palvelulupauksia. Ne eivät rajoita lakisääteisiä oikeuksiasi.',
+  ],
+  en: [
+    'Eine sends a first response within 7 days',
+    'complete the deletion within 14 days after identity verification',
+    'within 30 days after identity verification',
+    "These are Eine's service commitments. They do not limit your statutory rights.",
+  ],
+};
+for (const [rel, lang] of [
+  ['delete-account/index.html', 'fi'],
+  ['privacy/index.html', 'fi'],
+  ['en/delete-account/index.html', 'en'],
+  ['en/privacy/index.html', 'en'],
+]) {
+  for (const phrase of timeline[lang]) requirePhrase(rel, phrase);
+  const numbers = (htmlByPage[rel].match(/\b(7|14|30) (päivän|days)\b/g) || []).map((m) => m.split(' ')[0]);
+  for (const n of numbers) if (!['7', '14', '30'].includes(n)) fail(rel + ' unexpected timeline number ' + n);
+}
+for (const rel of legal) {
+  const contradictory = [
+    /Vasteaikaa ei ole päätetty/i,
+    /No response time has been decided/i,
+    /määräaikaa ei ole päätetty/i,
+    /processing period (is|has) not (been )?decided/i,
+  ];
+  for (const pattern of contradictory) {
+    if (pattern.test(htmlByPage[rel])) fail(rel + ' contradicts the stated processing times: ' + pattern);
+  }
+}
+
+// Wording that depends on whether in-app deletion is available.
+let stateFile = { state: undefined };
+try {
+  stateFile = JSON.parse(read('scripts/activation-state.json'));
+} catch (e) {
+  fail('scripts/activation-state.json is missing or invalid');
+}
+const activationPages = {
+  'delete-account/index.html': 'fi',
+  'en/delete-account/index.html': 'en',
+  'privacy/index.html': 'fi',
+  'en/privacy/index.html': 'en',
+};
+if (!['before', 'after'].includes(stateFile.state)) {
+  fail('activation-state.json state must be "before" or "after"');
+} else {
+  for (const [rel, lang] of Object.entries(activationPages)) {
+    const html = htmlByPage[rel];
+    const regions = activation.regionsOf(html);
+    const expected = rel.includes('delete-account')
+      ? ['deletion-request', 'deletion-required']
+      : ['privacy-retention', 'privacy-rights'];
+    if (regions.join(',') !== expected.join(',')) fail(rel + ' activation regions are ' + regions.join(',') + ' ; expected ' + expected.join(','));
+    else if (activation.render(html, lang, stateFile.state) !== html) {
+      fail(rel + ' does not match activation state "' + stateFile.state + '". Run node scripts/set-activation-state.js ' + stateFile.state);
+    }
+    const claimsApp = /Asetukset, Hallinnoi tiliä, Poistopyyntö|Settings, Manage account, Deletion request/.test(html);
+    if (stateFile.state === 'before' && claimsApp) fail(rel + ' names the in-app deletion path while the state is "before"');
+    if (stateFile.state === 'after' && rel.includes('delete-account') && !claimsApp) fail(rel + ' must name the in-app deletion path in state "after"');
+    if (stateFile.state === 'after' && /ei ole vielä käytettävissä|is not available yet/.test(html)) {
+      fail(rel + ' still says in-app deletion is unavailable in state "after"');
+    }
+  }
+}
+
+// Publication checklist: unchecked items are warnings, and failures with --strict.
+const checklist = read('docs/publication-checklist.md');
+let section = '';
+const open = [];
+const done = [];
+for (const line of checklist.split('\n')) {
+  if (/^## /.test(line)) section = line;
+  const afterOnly = /^## After\b/.test(section);
+  if (afterOnly && stateFile.state !== 'after') continue;
+  if (/^- \[ \] /.test(line)) open.push(line.replace(/^- \[ \] /, ''));
+  if (/^- \[x\] /i.test(line)) done.push(line);
+}
+if (!checklist.includes('- [')) fail('docs/publication-checklist.md has no checklist items');
+for (const text of open) {
+  const label = text.split('. ')[0];
+  if (strict) fail('publication checklist item is open: ' + label);
+  else warn('publication checklist item is open: ' + label);
+}
+
+if (warnings.length) {
+  for (const warning of warnings) console.warn('WARNING ' + warning);
+  console.warn(warnings.length + ' publication checklist warning(s); run with --strict to treat them as failures');
+}
+
 if (errors.length) {
   for (const error of errors) console.error(error);
   console.error(errors.length + ' check(s) failed');
   process.exit(1);
 }
 
-console.log('website checks passed (' + pages.length + ' pages)');
+console.log('website checks passed (' + pages.length + ' pages, activation state ' + stateFile.state + ', ' + done.length + ' checklist items done, ' + open.length + ' open)');

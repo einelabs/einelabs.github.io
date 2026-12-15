@@ -31,6 +31,8 @@ The repository maintains Eine Labs Oy's public website and public-facing informa
 - Product Owner review is required before a privacy or account-deletion statement is published.
 - The public support address is `support@einelabs.com`. The address `support@einelabs.fi` is not operational and must not be published as a contact.
 - Finnish and English versions must say the same thing.
+- The processing times for deletion are the same in every legal page and language: a first response within 7 days, a target of completion within 14 days after identity verification, and normal processing completed within 30 days after identity verification. Do not state a different period anywhere. `scripts/check-site.js` pins this wording.
+- State a retention period for a retained record only when it has been decided. Say "no end date has been decided yet" otherwise. Do not call a retained pseudonymous record anonymous.
 
 ## Publishing
 
@@ -38,6 +40,9 @@ The repository maintains Eine Labs Oy's public website and public-facing informa
 - Merging to the branch GitHub Pages publishes (`main` at the repository root) needs explicit approval. A merge publishes the site.
 - Changing DNS or GitHub Pages settings needs explicit approval.
 - A passing check does not authorize publication.
+- The deletion and privacy pages have a publication state, `before` or `after` in `scripts/activation-state.json`. `before` states that the in-app deletion path is not yet available. `after` describes it as available. Change it only with `node scripts/set-activation-state.js`, in one commit, and only once the conditions in `docs/publication-checklist.md` hold. Do not edit the marked `activation` passages by hand.
+- Do not tick a `docs/publication-checklist.md` item without evidence, and do not tick an item that names a Product Owner approval on the Product Owner's behalf.
+- Do not publish `support@einelabs.com` as a working deletion contact on a state that is merged to `main` until the mailbox has been verified by a test message.
 - Do not remove a draft banner or a `noindex` marker on legal pages unless publication of that wording has been approved.
 
 ## Validation
