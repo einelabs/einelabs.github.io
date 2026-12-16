@@ -241,7 +241,7 @@ const deletionPhrases = {
     'pseudonyymi kirjautumistunniste',
     'läpinäkymätön tilitunnus',
     'eikä niitä pidetä anonyymeina tietoina',
-    'Poistoprosessi ei vielä kata hyvinvointitietojen pilvitallennusta',
+    'Poistoprosessi kattaa hyvinvointitietojen pilvitallennuksen',
     'pilvivarmuuskopiotiedoston kirjaus',
     'enintään noin 10 päivää poiston jälkeen',
     'pitää poistetun tiedoston palautettavissa 7 päivää',
@@ -250,6 +250,8 @@ const deletionPhrases = {
     'ei voida toteuttaa, koska omistusta ei voida varmentaa',
     'Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.',
     'Laitteen tiedot pysyvät laitteella',
+    'säilyvät puhelimessa sinun omana kopionasi',
+    '(vain jos suostumus on joskus annettu)',
   ],
   'en/delete-account/index.html': [
     'Eine Labs Oy',
@@ -261,7 +263,7 @@ const deletionPhrases = {
     'pseudonymous sign-in identifier',
     'opaque internal account id',
     'are not treated as anonymous data',
-    'does not yet cover cloud storage of wellbeing data',
+    'The deletion process covers cloud storage of wellbeing data',
     'backup-file record',
     'up to about 10 days after deletion',
     'Azure Blob soft delete keeps a deleted file recoverable for 7 days',
@@ -270,6 +272,8 @@ const deletionPhrases = {
     'cannot be fulfilled, because ownership cannot be verified',
     'Eine does not keep an anonymous nutritional history after account deletion.',
     'Data on the device stays on the device',
+    'stay there as your own copy',
+    '(only if consent was ever granted)',
   ],
 };
 for (const [rel, phrases] of Object.entries(deletionPhrases)) {
