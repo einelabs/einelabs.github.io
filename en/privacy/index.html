@@ -119,7 +119,7 @@
         The service may process derived nutrition results in order to operate the core service. The app's calculations remain authoritative for now.
       </p>
       <p>
-        You can start an encrypted backup yourself. At most ten technical backups are kept per user, and no active copy is older than 180 days.
+        You can start a cloud backup yourself. The backup is sent over HTTPS and stored in Eine's Azure storage. It is not end-to-end encrypted: Eine's service can read the content of a backup in order to check and restore it. At most ten technical backups are kept per user, and no active copy is older than 180 days.
         When deletion is accepted, access to the data ends immediately. The provider's technical deletion safeguard may keep a deleted cloud copy for up to seven days. It cannot be used or restored in the Eine app during that time.
       </p>
       <p>
@@ -167,7 +167,7 @@
       </p>
       <ul>
         <li>Microsoft Entra External ID: sign-in and the email address.</li>
-        <li>Microsoft Azure: Eine's backend and encrypted backups. The recorded intended region for the backend is Sweden Central in the European Union.</li>
+        <li>Microsoft Azure: Eine's backend and cloud backups. The recorded intended region for the backend is Sweden Central in the European Union.</li>
         <li>Expo: app updates. An update check can send the app version, the runtime version, the platform and technical details of the request.</li>
         <li>GitHub Pages: this website. The site does not create an Eine account, does not set its own analytics cookies and contains no tracking scripts. The site host can process technical connection data, such as an IP address.</li>
       </ul>
