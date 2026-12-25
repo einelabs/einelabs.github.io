@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tilin poistaminen – Eine, Eine Labs Oy</title>
+  <meta name="description" content="Eine-sovellus, Eine Labs Oy: miten pyydät Eine-tilin ja siihen liittyvien tietojen poistoa ilman sovelluksen uudelleenasennusta." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../assets/logo_whiteback.png" alt="eine logo" />
+      </a>
+      <nav class="nav" aria-label="Sivu">
+        <a href="../privacy/">Tietosuojakäytäntö</a>
+        <a href="./" aria-current="page">Tilin poistaminen</a>
+        <a href="../en/delete-account/">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sisalto" class="legal-main">
+    <article class="container narrow">
+      <h1>Tilin poistaminen</h1>
+      <p class="legal-meta">Sovellus <strong>Eine</strong>, kehittäjä <strong>Eine Labs Oy</strong>. Tällä sivulla kerrotaan, miten pyydät Eine-tilisi ja siihen liittyvien tietojen poistoa.</p>
+
+      <h2 id="request">Miten poistoa pyydetään</h2>
+      <!--activation:deletion-request-->
+      <p>Poistoa pyydetään sähköpostilla. Sovellusta ei tarvitse asentaa uudelleen. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä.</p>
+      <ul>
+        <li>
+          Sähköpostilla: lähetä viesti osoitteeseen <a href="mailto:support@einelabs.com?subject=Eine-tilin%20poisto">support@einelabs.com</a> samasta osoitteesta, jolla kirjaudut Eineen. Aiheeksi "Eine-tilin poisto". Älä kirjoita viestiin muita tietoja.
+        </li>
+      </ul>
+      <!--/activation:deletion-request-->
+      <p>
+        <a href="mailto:support@einelabs.com?subject=Eine-tilin%20poisto">Kirjoita poistopyyntö sähköpostilla</a>. Aihe on valmiiksi "Eine-tilin poisto".
+      </p>
+      <p>
+        Eine vastaa ensimmäiseen viestiin 7 päivän kuluessa. Tavoitteena on saada poisto valmiiksi 14 päivän kuluessa henkilöllisyyden varmentamisesta. Normaalisti poisto on käsitelty loppuun ja vahvistettu sähköpostilla 30 päivän kuluessa henkilöllisyyden varmentamisesta. Tarkemmin kohdassa <a href="#completion">Miten valmistumisesta kerrotaan</a>.
+      </p>
+      <p>
+        Sivulla ei ole lomaketta, eikä sivu poista tiliä itsestään. Pyyntö ei kerää ravintohistoriaa, henkilöllisyystodistusta tai muuta tarpeetonta tietoa.
+        Eine ei tarjoa mahdollisuutta luovuttaa tietoja säilytettäväksi tilin poiston jälkeen.
+      </p>
+
+      <h2 id="verification">Miten tilin omistus varmennetaan</h2>
+      <p>
+        Kirjautuminen käyttää sähköpostin kertakäyttökoodia. Sähköpostipyynnössä osoitteen hallinta on tilin tunniste.
+        Eine vastaa pyyntöön ja pyytää sinua vastaamaan samasta osoitteesta viestissä olevalla lyhyellä tunnisteella.
+        Eine ei pyydä nimeä, henkilötunnusta, kuvia tai tilin sisältöä.
+        Eine vastaa pyyntöihin samalla tavalla eikä kerro, onko osoitteella Eine-tiliä.
+        Pyyntöä, joka tulee eri osoitteesta kuin kirjautumisosoite, ei voida toteuttaa, koska omistusta ei voida varmentaa.
+      </p>
+
+      <h2 id="required-information">Mitä tietoja pyydetään</h2>
+      <!--activation:deletion-required-->
+      <ul>
+        <li>Sähköpostipyynnössä viesti kirjautumisosoitteesta, aihe "Eine-tilin poisto" ja vastaus samasta osoitteesta lyhyellä tunnisteella, jonka Eine lähettää.</li>
+      </ul>
+      <!--/activation:deletion-required-->
+      <p>Nimeä, henkilötunnusta, kuvia tai aterioiden, reseptien tai hyvinvointimerkintöjen sisältöä ei tarvita eikä niitä pidä lähettää.</p>
+
+      <h2 id="account">Mitä tilille tapahtuu</h2>
+      <p>
+        Hallittu poisto poistaa pilvestä Eine-profiilin tiedot, kuten ateriat, tallennetut ateriat, reseptit, profiilitiedot ja hyväksyntätiedot sekä niistä muodostetut ravitsemustulokset.
+        Myös pilvivarmuuskopiotiedostot, laitteiden liitokset ja Eine-tilin kirjautumisyhteys poistetaan.
+        Ylläpitäjä poistaa kirjautumispalvelussa (Microsoft Entra External ID) olevan Eine-käyttäjän erillisellä toimella, jolloin sähköpostiosoite poistuu kirjautumispalvelusta.
+        Kun Eine-tili poistetaan, myös aktiivinen pilottijäsenyys päättyy. Tunnistettavat pilotin ilmoittautumistiedot poistetaan, ja pilottipaikka vapautuu.
+      </p>
+
+      <h2 id="records">Mitä ateria- ja hyvinvointitiedoille tapahtuu</h2>
+      <p>
+        Ateriahistoria ja hyvinvointihistoria poistetaan. Niitä ei säilytetä tunnistettavina.
+        Eine ei säilytä tällä hetkellä anonymisoitua ravinto- tai hyvinvointihistoriaa, eikä poisto jätä sellaista aineistoa jäljelle.
+      </p>
+      <p>
+        Hyvinvointitietojen pilvitallennus ei ole Einen pilottikäytössä päällä, joten pilvessä ei ole hyvinvointihistoriaa. Poistoprosessi ei vielä kata hyvinvointitietojen pilvitallennusta, ja se täydennetään ennen kuin tallennus otetaan käyttöön.
+      </p>
+      <p>
+        Suostumuksen peruuttaminen ilman tilin poistoa on eri toiminto. Se poistaa pilvessä olevan hyvinvointihistorian aktiivisista järjestelmistä. Sekään ei jätä anonymisoitua historiaa jäljelle.
+      </p>
+
+      <h2 id="retained">Mitä tietoja voi perustellusti jäädä</h2>
+      <p>Poiston jälkeen Eine säilyttää tietokannassa neljä pientä kirjausta, joissa ei ole ravinto- eikä profiilisisältöä: päättymiskirjauksen, poistotietueen ja tilin otsaketiedon, suostumuksen tarkastusmerkinnän ja pilvivarmuuskopiotiedoston kirjauksen. Yhdellekään niistä ei ole tänään automaattista päättymispäivää. Alla luetellaan myös muut paikat, joihin tietoja voi jäädä. Jos kohdassa lukee "Päättymispäivää ei ole vielä päätetty", lopullista säilytysaikaa ei ole vielä päätetty. Päätetty säilytysaika kerrotaan tietosuojakäytännössä.</p>
+      <ul>
+        <li>Tälle laitteelle tallennetut paikalliset tiedot. Uloskirjautuminen tai yhteyden katkaiseminen ei poista pilvitietoja, eikä pilvipoisto poista laitteen tietoja. Laitteen tiedot pysyvät laitteella.</li>
+        <li>Poistetun tilin päättymiskirjaus (kirjautumistunniste): kirjautumispalvelun pseudonyymi kirjautumistunniste henkilölle, Einen sisäinen läpinäkymätön tilitunnus ja päivämäärä. Siinä ei ole nimeä eikä sähköpostiosoitetta. Näin sama kirjautuminen ei voi avata tiliä uudelleen tai luoda sitä uudelleen, ja palautettu varmuuskopio voidaan puhdistaa uudelleen. Tarkoitus on säilyttää kirjausta vain niin kauan kuin tilin uudelleenluonnin estäminen sitä vaatii. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Poistotietue ja tilin otsaketieto: satunnainen tilitunnus, tila "poistettu", pyynnön ja operaation tunnisteet, suljetut vaihesanat, rivimäärät ja aikaleimat. Tietue osoittaa, että pyyntö on vastaanotettu ja toteutettu, pitää vanhan tilitunnuksen hylättynä ja mahdollistaa poiston toteuttamisen uudelleen tietokannan palautuksen jälkeen. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Hyvinvointisuostumuksen tarkastusmerkintä, jos hyvinvointisuostumus on joskus kirjattu: suostumus- ja käytäntöversiot, sovellusversio, kieli ja aikaleimat. Se on todiste siitä, milloin suostumus on annettu ja peruttu. Siinä ei ole hyvinvointitietojen sisältöä. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Pilvivarmuuskopiotiedoston kirjaus: tieto siitä, että kukin pilvivarmuuskopiotiedosto on ollut olemassa (päivämäärä, koko, tekninen tiedostonimi, skeema, sovellusversio, alusta sekä sovelluksen lähettämät satunnaiset tunnisteet: sovelluksen luoma käyttäjätunniste, sovelluksen luoma asennustunniste ja pyynnön tunnisteet). Kirjaus voi jäädä, vaikka itse tiedosto on poistettu. Siinä ei ole ravinto-, hyvinvointi- eikä profiilisisältöä. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Pieni yksityinen ylläpitäjän kirjaus tehdyistä poistoista (operaation tunniste, valmistumispäivä ja kirjautumistunniste), joka kuuluu Einen poistoprosessin toimintatapaan. Sitä käytetään vain poiston toteuttamiseen uudelleen, jos tietokanta palautetaan aiempaan ajankohtaan, ja se on tarkoitettu säilytettäväksi vain palautusajan. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Poistopyyntösi sähköpostiketju (pyyntö, Einen varmennusvastaus ja lopputulos, lähettäjän sähköpostiosoite) säilyy tukipostilaatikossa pyynnön käsittelyn ajan ja sen jälkeen riitatilanteiden varalta. Ketjua ei poisteta automaattisesti. Päättymispäivää ei ole vielä päätetty.</li>
+        <li>Käytetty aktivointikoodin rivi ilman henkilöä. Käytetty koodi pysyy käytettynä.</li>
+        <li>Kirjautumispalvelun (Microsoft Entra External ID) omat tiedot, myös sähköpostiosoite, siihen asti, kunnes ylläpitäjä on poistanut käyttäjän sieltä. Poisto ei ole valmis ennen kuin ylläpitäjä on kirjannut tämän. Microsoft voi pitää poistetun käyttäjän palautettavissa oman määräaikansa ajan. Sitä, koskeeko tämä Einen hakemistoa, ei ole vielä vahvistettu.</li>
+        <li>Pilvivarmuuskopiotiedostot: Azure Blob -palvelun poistosuoja pitää poistetun tiedoston palautettavissa 7 päivää. Poistoa ei merkitä valmiiksi, ennen kuin jokainen tiedosto on varmistettu poistuneeksi sekä aktiivisesta että poistosuojan luettelosta. Kopiota ei voi käyttää Eine-sovelluksessa.</li>
+        <li>Tietokannan varmuuskopiot: Microsoft ylläpitää tietokannan automaattisia varmuuskopioita. Palautus on mahdollinen 7 päivän ajan, ja Microsoft voi säilyttää varmuuskopiotietoja enintään 3 päivää pidempään, joten poistettuja tietoja voi olla Microsoftin hallinnoimissa varmuuskopioissa enintään noin 10 päivää poiston jälkeen. Lisäpäivät eivät pidennä 7 päivän palautusaikaa. Palautus tehdään erilliselle palvelimelle, ja poisto toteutetaan uudelleen ennen kuin palautettua kopiota käytetään.</li>
+        <li>Sovelluslokit: ne sisältävät reittien nimiä ja tilasanoja, eivät tilitunnuksia eivätkä sisältöä. Lokien säilytysaikaa ei ole vahvistettu tähän tekstiin.</li>
+      </ul>
+      <p>Päättymiskirjaus, poistotietue, tilin otsaketieto, suostumuksen tarkastusmerkintä ja pilvivarmuuskopiotiedoston kirjaus sisältävät pseudonyymejä tunnisteita. Ne ovat edelleen henkilötietoja, eikä niitä pidetä anonyymeina tietoina. Eine ei säilytä anonymisoitua ravintohistoriaa tilin poiston jälkeen.</p>
+
+      <h2 id="completion">Miten valmistumisesta kerrotaan</h2>
+      <p>
+        Eine vastaa ensimmäiseen viestiin 7 päivän kuluessa. Vastauksessa pyydetään varmentamaan, että hallitset kirjautumisosoitetta.
+        Kun henkilöllisyys on varmennettu vastauksella, Eine tekee varmennetun poiston ja vahvistaa sen sähköpostilla.
+        Tavoitteena on saada poisto valmiiksi 14 päivän kuluessa henkilöllisyyden varmentamisesta. Normaalisti poisto on käsitelty loppuun 30 päivän kuluessa henkilöllisyyden varmentamisesta.
+        Poisto on valmis, kun poistoajo on päättynyt ja jäännöstarkistus ei löydä mitään poistettavaa. Tekniset varmuuskopiot vanhenevat sen jälkeen kohdassa <a href="#retained">Mitä tietoja voi perustellusti jäädä</a> kuvatulla tavalla.
+        Eine ei voi toteuttaa poistoa, ennen kuin kirjautumisosoitteen omistus on varmennettu. Jos varmennusta ei saada tehtyä loppuun, mitään ei poisteta, ja pyynnön voi lähettää uudelleen.
+      </p>
+      <p>
+        Nämä ovat Einen palvelulupauksia. Ne eivät rajoita lakisääteisiä oikeuksiasi. Tietosuoja-asetuksen (GDPR) 12 artiklan 3 kohdan mukaan Einen on toimittava pyynnön johdosta ilman aiheetonta viivytystä ja joka tapauksessa kuukauden kuluessa pyynnön vastaanottamisesta. Määräaikaa voidaan pidentää enintään kahdella kuukaudella, jos pyyntö on monimutkainen tai pyyntöjä on paljon, ja Eine ilmoittaa pidennyksestä ja sen syistä sinulle kuukauden kuluessa. Kun Eine pyytää tietoja henkilöllisyytesi vahvistamiseksi, määräaika ei kulu, ennen kuin olet antanut ne. Jos laki asettaa pyynnölle tämän perusteella toisen määräajan kuin yllä, Eine noudattaa lakia ja kertoo syyn vastauksessaan.
+      </p>
+      <p>
+        Kun tili on löytynyt ja hallittu poisto on tehty, Eine tarkistaa, ettei poistettavaa jää jäljelle, ja vahvistaa poiston sähköpostilla.
+        Vahvistusta ei lähetetä, ennen kuin poisto on tehty.
+        Sähköpostivahvistus on poiston virallinen valmistumisilmoitus.
+      </p>
+
+      <h2 id="contact">Yhteystiedot</h2>
+      <p>
+        Eine Labs Oy ei ole nimennyt erillistä tietosuojavastaavaa.
+        Yhteys: <a href="mailto:support@einelabs.com">support@einelabs.com</a>.
+        Tietosuojakäytäntö: <a href="../privacy/">Tietosuojakäytäntö</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>eine</strong><br />
+        Eine Labs Oy
+      </div>
+      <nav class="footer-links" aria-label="Sivuston tiedot">
+        <a href="../privacy/">Tietosuojakäytäntö</a>
+        <a href="./" aria-current="page">Tilin poistaminen</a>
+      </nav>
+      <div class="footer-note">Eine Labs Oy. Tilin poistopyynnöt: support@einelabs.com.</div>
+    </div>
+  </footer>
+</body>
+</html>
