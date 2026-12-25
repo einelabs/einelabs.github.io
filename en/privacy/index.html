@@ -66,7 +66,7 @@
         Chronological body-weight entries are not core-service data.
       </p>
       <p>
-        Nutrition calculations are made in the app until a separate decision changes that. The food composition database is reference data. It is not personal data collected about you.
+        Nutrition calculations are made in the Eine service from the details you have stored. The food composition database is reference data. It is not personal data collected about you.
       </p>
       <p>
         The food diary works on the device. Meals are sent to Eine's backend only when the core service is enabled for that account.
@@ -116,11 +116,11 @@
         Stopping future transfer does not erase data already stored.
       </p>
       <p>
-        The service may process derived nutrition results in order to operate the core service. The app's calculations remain authoritative for now.
+        Nutrition calculations are made in the Eine service from the details you have stored.
       </p>
       <p>
-        You can start an encrypted backup yourself. At most ten technical backups are kept per user, and no active copy is older than 180 days.
-        When deletion is accepted, access to the data ends immediately. The provider's technical deletion safeguard may keep a deleted cloud copy for up to seven days. It cannot be used or restored in the Eine app during that time.
+        There are at most ten technical backups, and they are at most 180 days old.
+        When account deletion is accepted, access to the data ends immediately and the data are deleted. A deleted copy may remain in the technical deletion safeguard for at most seven days. It cannot be used or restored in the Eine app during that time.
       </p>
       <p>
         An invited participant may be asked for an activation code. The code is single-use, and Eine keeps a verifier rather than the code you typed, together with a record of acceptance.
@@ -147,7 +147,7 @@
       <h2 id="lawful-basis">Lawful bases</h2>
       <p>
         The core food diary, nutritional calculations and the processing the service needs are handled under the existing contractual model. They are necessary parts of the Eine service.
-        No separate mandatory consent for special-category data is requested for the core service, and no new consent screen is added to onboarding.
+        Processing is based on providing the service you use. Storing wellbeing data in the account asks for your consent separately.
       </p>
       <p>
         A preliminary external legal assessment identified uncertainty about whether some nutritional analyses or inferences from them are special-category health data.
@@ -178,14 +178,14 @@
       <h2 id="storage">Storage and transfers</h2>
       <p class="proposed">
         <strong>Open decision.</strong>
-        The recorded intended region for the backend is Sweden Central. The locations of the sign-in service, the update service and the website, and any transfer safeguards, are not confirmed in this text.
+        Eine account data are stored in Microsoft Azure in Sweden. The recorded intended region for the backend is Sweden Central. The Blob Storage region and the sign-in service data location are not confirmed in this text. The locations of the sign-in service, the update service and the website, and any transfer safeguards, are not confirmed in this text.
         This draft does not claim that all processing stays in the EU or the EEA.
       </p>
 
       <h2 id="retention">Retention and deletion</h2>
       <p>
         There are at most ten active technical backups, and they are at most 180 days old. The technical deletion safeguard for a deleted cloud copy is at most seven days.
-        The retention period for core-service account records is not yet confirmed, and this text must not be read as if that period had already been decided.
+        Data are kept for as long as your Eine account is in use. When account deletion is accepted, access to the data ends immediately and the data are deleted. Signing out does not delete data stored in the account.
       </p>
       <p>
         Deletion of the account and the personal data linked to it is described on <a href="../delete-account/">Account deletion</a>.
@@ -201,17 +201,17 @@
       <h2 id="rights">Your rights and controls</h2>
       <p>In the approved model you can:</p>
       <ul>
-        <li>read the in-app privacy text in Settings. That text is not a notice in force.</li>
-        <li>stop future cloud transfer</li>
-        <li>export your data. Eine distinguishes a technical backup, an understandable portable export and a broader data-access request. Local export works without wellbeing cloud participation.</li>
+        <li>read this text in Settings</li>
+        <li>export your data</li>
+        <li>stop new data being saved to the account</li>
         <li>withdraw wellbeing consent</li>
         <li>request deletion of the protected profile. That request is not yet available in the app. See <a href="../delete-account/">Account deletion</a>.</li>
         <li>contact <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
       </ul>
       <p class="proposed">
-        <strong>Proposal, requires review.</strong>
-        You can ask for access, rectification, erasure, restriction, objection or portability at the same address.
-        You can also lodge a complaint with the Office of the Data Protection Ombudsman in Finland, <a href="https://tietosuoja.fi/">tietosuoja.fi</a>.
+        You have the right to know what data are stored about you and to ask for them to be corrected.
+        You can lodge a complaint with the Data Protection Ombudsman (<a href="https://tietosuoja.fi/">tietosuoja.fi</a>).
+        Contact: Eine Labs Oy, <a href="mailto:support@einelabs.com">support@einelabs.com</a>.
         No response time has been decided, and this paragraph must not be read as a promise of a deadline.
       </p>
 
@@ -227,13 +227,12 @@
 
       <h2 id="version">Version and effective date</h2>
       <p>
-        This is the draft of 9 December 2026. The identifiers privacy-notice.v1 and core-service-acceptance.v1 are target identifiers. They are not an authority in force. This page does not change the approved core-acceptance wording or its version identifier.
+        This is the draft of 9 December 2026. The identifiers privacy-notice.v2 and core-service-acceptance.v2 are target identifiers. They are not an authority in force. This draft follows the in-app notice Privacy and terms of use. Publication is a separate decision.
         A change is published on this page only after the wording is approved and an effective date is set. Being visible on a development branch does not put the text into force.
       </p>
 
       <h2 id="open-decisions">Open decisions before the text can take effect</h2>
       <ol>
-        <li>The retention period for core-service account records.</li>
         <li>The retention period for the technical deletion record and for the wellbeing-consent audit entry.</li>
         <li>Service-provider locations and transfer safeguards. The recorded backend region remains Sweden Central.</li>
         <li>Whether the service is limited to adults. This draft sets no age limit.</li>
