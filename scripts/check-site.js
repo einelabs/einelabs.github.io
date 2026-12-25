@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+/**
+ * Lightweight static checks for the Eine website.
+ * Resolves local routes, rejects tracking and secret-shaped text,
+ * and keeps the Finnish and English legal drafts aligned.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const root = path.resolve(__dirname, '..');
+const errors = [];
+
+const pages = [
+  'index.html',
+  'privacy/index.html',
+  'en/privacy/index.html',
+  'delete-account/index.html',
+  'en/delete-account/index.html',
+];
+
+const privacyIds = [
+  'controller',
+  'accounts',
+  'nutrition',
+  'wellbeing',
+  'device',
+  'sync',
+  'purposes',
+  'lawful-basis',
+  'recipients',
+  'storage',
+  'retention',
+  'rights',
+  'security',
+  'version',
+  'open-decisions',
+];
+
+const deletionIds = [
+  'request',
+  'verification',
+  'required-information',
+  'account',
+  'records',
+  'retained',
+  'completion',
+  'contact',
+];
+
+function fail(message) {
+  errors.push(message);
+}
+
+function read(rel) {
+  const file = path.join(root, rel);
+  if (!fs.existsSync(file)) {
+    fail('missing file ' + rel);
+    return '';
+  }
+  return fs.readFileSync(file, 'utf8');
+}
+
+function attrs(html, name) {
+  const found = [];
+  const re = new RegExp('\\s' + name + '="([^"]*)"', 'g');
+  let match;
+  while ((match = re.exec(html))) found.push(match[1]);
+  return found;
+}
+
+function ids(html) {
+  return attrs(html, 'id');
+}
+
+function headingIds(html) {
+  const found = [];
+  const re = /<h2\s+id="([^"]+)"/g;
+  let match;
+  while ((match = re.exec(html))) found.push(match[1]);
+  return found;
+}
+
+function sameList(label, actual, expected) {
+  const left = actual.join(',');
+  const right = expected.join(',');
+  if (left !== right) fail(label + ' headings are ' + left + ' ; expected ' + right);
+}
+
+function localTarget(fromRel, href) {
+  const bare = href.split('#')[0].split('?')[0];
+  if (bare === '') return null;
+  const base = path.dirname(path.join(root, fromRel));
+  let target = path.normalize(path.join(base, bare));
+  if (target !== root && !target.startsWith(root + path.sep)) {
+    fail(fromRel + ' link escapes the site: ' + href);
+    return null;
+  }
+  const looksDirectory = bare.endsWith('/') || bare.endsWith('.') || bare.endsWith('..');
+  if (looksDirectory || (fs.existsSync(target) && fs.statSync(target).isDirectory())) {
+    target = path.join(target, 'index.html');
+  }
+  if (!fs.existsSync(target)) fail(fromRel + ' broken link ' + href + ' -> ' + path.relative(root, target));
+  return target;
+}
+
+const htmlByPage = {};
+for (const rel of pages) htmlByPage[rel] = read(rel);
+
+for (const rel of pages) {
+  const html = htmlByPage[rel];
+  if (!html) continue;
+  if (/<script[\s>]/i.test(html)) fail(rel + ' contains a script');
+  if (/google-analytics|googletagmanager|gtag\(|facebook\.net|hotjar|plausible|umami|segment\.com|mixpanel/i.test(html)) {
+    fail(rel + ' contains a tracking reference');
+  }
+  if (/AccountKey|BEGIN [A-Z ]*PRIVATE|postgres:\/\/|password\s*=|api[_-]?key/i.test(html)) {
+    fail(rel + ' contains secret-shaped text');
+  }
+  if (/einelabs\.fi/i.test(html)) fail(rel + ' still names the non-operational .fi address');
+  const emails = html.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || [];
+  for (const email of emails) {
+    if (email.toLowerCase() !== 'support@einelabs.com') fail(rel + ' unexpected email ' + email);
+  }
+  if ((html.match(/<h1[\s>]/g) || []).length !== 1) fail(rel + ' must have exactly one h1');
+
+  const hrefs = attrs(html, 'href');
+  const srcs = attrs(html, 'src');
+  for (const href of hrefs) {
+    if (href.startsWith('mailto:') || href.startsWith('https://') || href.startsWith('http://')) continue;
+    if (href.startsWith('#')) {
+      const id = href.slice(1);
+      if (id && !ids(html).includes(id)) fail(rel + ' missing target for ' + href);
+      continue;
+    }
+    localTarget(rel, href);
+  }
+  for (const src of srcs) localTarget(rel, src);
+}
+
+const index = htmlByPage['index.html'];
+if (!index.includes('<h1>Tiedä, mitä saat ruokavaliostasi.</h1>')) {
+  fail('landing page headline changed');
+}
+if (!index.includes('href="privacy/">Tietosuojakäytäntö</a>')) fail('Finnish privacy footer link missing');
+if (!index.includes('href="delete-account/">Tilin poistaminen</a>')) fail('Finnish deletion footer link missing');
+if (/name="robots"\s+content="[^"]*noindex/i.test(index)) fail('landing page must stay indexable');
+
+const legal = pages.slice(1);
+for (const rel of legal) {
+  const html = htmlByPage[rel];
+  if (!html.includes('id="draft-notice"')) fail(rel + ' missing draft notice');
+  if (!html.includes('class="review-banner"')) fail(rel + ' missing review banner');
+  if (!/name="robots"\s+content="noindex"/i.test(html)) fail(rel + ' legal draft must stay noindex until publication is approved');
+}
+
+sameList('Finnish privacy', headingIds(htmlByPage['privacy/index.html']), privacyIds);
+sameList('English privacy', headingIds(htmlByPage['en/privacy/index.html']), privacyIds);
+sameList('Finnish deletion', headingIds(htmlByPage['delete-account/index.html']), deletionIds);
+sameList('English deletion', headingIds(htmlByPage['en/delete-account/index.html']), deletionIds);
+
+function requirePhrase(rel, phrase) {
+  if (!htmlByPage[rel].includes(phrase)) fail(rel + ' missing phrase: ' + phrase);
+}
+
+requirePhrase('privacy/index.html', 'Eine Labs Oy');
+requirePhrase('en/privacy/index.html', 'Eine Labs Oy');
+requirePhrase('privacy/index.html', '3632515-7');
+requirePhrase('en/privacy/index.html', '3632515-7');
+requirePhrase('privacy/index.html', 'Jollaksentie 69 B, 00850 Helsinki');
+requirePhrase('en/privacy/index.html', 'Jollaksentie 69 B, 00850 Helsinki, Finland');
+requirePhrase('privacy/index.html', 'support@einelabs.com');
+requirePhrase('en/privacy/index.html', 'support@einelabs.com');
+requirePhrase('privacy/index.html', 'käsitellään olemassa olevalla sopimusmallilla');
+requirePhrase('en/privacy/index.html', 'existing contractual model');
+requirePhrase('privacy/index.html', 'ei ole nimennyt erillistä tietosuojavastaavaa');
+requirePhrase('en/privacy/index.html', 'has not appointed a separate data protection officer');
+requirePhrase('privacy/index.html', 'suostumusversio on 1.1');
+requirePhrase('en/privacy/index.html', 'consent version in force is 1.1');
+requirePhrase('delete-account/index.html', 'ei ole nimennyt erillistä tietosuojavastaavaa');
+requirePhrase('en/delete-account/index.html', 'has not appointed a separate data protection officer');
+requirePhrase('privacy/index.html', 'ei säilytä tällä hetkellä anonymisoitua');
+requirePhrase('en/privacy/index.html', 'does not currently keep anonymous');
+requirePhrase('privacy/index.html', '180');
+requirePhrase('en/privacy/index.html', '180');
+requirePhrase('delete-account/index.html', 'ei ole aktivoitu');
+requirePhrase('en/delete-account/index.html', 'is not activated');
+requirePhrase('delete-account/index.html', 'Eine-tilin poisto');
+requirePhrase('en/delete-account/index.html', 'Eine account deletion');
+requirePhrase('delete-account/index.html', 'henkilötunnusta');
+requirePhrase('en/delete-account/index.html', 'personal identity number');
+requirePhrase('delete-account/index.html', 'ei ole otettu käyttöön tuotannossa');
+requirePhrase('en/delete-account/index.html', 'have not been applied');
+requirePhrase('delete-account/index.html', 'ei säilytä tällä hetkellä anonymisoitua');
+requirePhrase('en/delete-account/index.html', 'does not currently keep anonymous');
+
+const banned = [
+  [/anonymisointi on käytössä/i, 'claims anonymization is in operation as a positive statement'],
+  [/anonymization is active/i, 'claims anonymization is active'],
+  [/anonymisation is operational/i, 'claims anonymisation is operational'],
+  [/säilytämme anonymisoitu/i, 'claims Eine keeps anonymized data'],
+  [/we retain anonym/i, 'claims Eine retains anonymous data'],
+  [/poisto on käytettävissä sovelluksessa/i, 'claims in-app deletion is available'],
+  [/deletion is available in the app/i, 'claims in-app deletion is available'],
+];
+
+for (const rel of legal) {
+  for (const [pattern, why] of banned) {
+    if (pattern.test(htmlByPage[rel])) fail(rel + ' ' + why);
+  }
+}
+
+if (!htmlByPage['privacy/index.html'].includes('lang="fi"')) fail('Finnish privacy lang');
+if (!htmlByPage['en/privacy/index.html'].includes('lang="en"')) fail('English privacy lang');
+if (!htmlByPage['delete-account/index.html'].includes('lang="fi"')) fail('Finnish deletion lang');
+if (!htmlByPage['en/delete-account/index.html'].includes('lang="en"')) fail('English deletion lang');
+
+if (errors.length) {
+  for (const error of errors) console.error(error);
+  console.error(errors.length + ' check(s) failed');
+  process.exit(1);
+}
+
+console.log('website checks passed (' + pages.length + ' pages)');
