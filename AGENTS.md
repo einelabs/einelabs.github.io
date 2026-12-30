@@ -40,7 +40,7 @@ The repository maintains Eine Labs Oy's public website and public-facing informa
 - Merging to the branch GitHub Pages publishes (`main` at the repository root) needs explicit approval. A merge publishes the site.
 - Changing DNS or GitHub Pages settings needs explicit approval.
 - A passing check does not authorize publication.
-- The deletion and privacy pages have a publication state, `before` or `after` in `scripts/activation-state.json`. `before` states that the in-app deletion path is not yet available. `after` describes it as available. Change it only with `node scripts/set-activation-state.js`, in one commit, and only once the conditions in `docs/publication-checklist.md` hold. Do not edit the marked `activation` passages by hand.
+- The deletion and privacy pages have a publication state, `before` or `after` in `scripts/activation-state.json`. `before` describes the email request only and does not mention the in-app path. `after` describes both. Change it only with `node scripts/set-activation-state.js`, in one commit, and only once the conditions in `docs/publication-checklist.md` hold. Do not edit the marked `activation` passages by hand.
 - Do not tick a `docs/publication-checklist.md` item without evidence, and do not tick an item that names a Product Owner approval on the Product Owner's behalf.
 - Do not publish `support@einelabs.com` as a working deletion contact on a state that is merged to `main` until the mailbox has been verified by a test message.
 - Do not remove a draft banner or a `noindex` marker on legal pages unless publication of that wording has been approved.
