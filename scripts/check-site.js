@@ -252,6 +252,7 @@ const deletionPhrases = {
     'Laitteen tiedot pysyvät laitteella',
     'säilyvät puhelimessa sinun omana kopionasi',
     '(vain jos suostumus on joskus annettu)',
+    'enintään 30 päivän ajan, minkä jälkeen se poistetaan pysyvästi',
   ],
   'en/delete-account/index.html': [
     'Eine Labs Oy',
@@ -274,6 +275,7 @@ const deletionPhrases = {
     'Data on the device stays on the device',
     'stay there as your own copy',
     '(only if consent was ever granted)',
+    'for up to 30 days and is then permanently deleted',
   ],
 };
 for (const [rel, phrases] of Object.entries(deletionPhrases)) {

@@ -47,9 +47,9 @@
 
       <h2 id="accounts">Account and sign-in</h2>
       <p>
-        An Eine account is a protected profile that a device can be linked to. Sign-in uses a one-time code sent by email.
+        An Eine account is a protected profile that a device can be linked to. Sign-in uses your email address and a password. Accounts created earlier may sign in with a one-time code sent by email.
         The approved target model names Microsoft Entra External ID as the sign-in service. The email address is processed so that an account can be created and recognised.
-        The sign-in service processes the address. This draft does not claim to know every copy of that address which the sign-in service keeps.
+        The sign-in service processes the address and the password. The password is entered on Microsoft's sign-in page, and the Eine app and backend do not receive it. This draft does not claim to know every copy of that address which the sign-in service keeps.
       </p>
       <p>
         Eine maps the result of sign-in to an internal account identifier. The app may also use an installation identifier so that this device is linked to the account.
@@ -70,7 +70,7 @@
       </p>
       <p>
         The food diary works on the device. Meals are sent to Eine's backend only when the core service is enabled for that account.
-        In an ordinary release build this cloud transfer is closed by default. This page describes the transfer so the description stays accurate if an account is admitted.
+        In the Eine pilot version this cloud transfer is on for accounts that have been admitted to the pilot.
         It does not mean that every installation sends meals to Eine.
       </p>
 
@@ -187,13 +187,14 @@
         There are at most ten active technical backups, and they are at most 180 days old. The technical deletion safeguard for a deleted cloud copy is at most seven days.
         In Microsoft-managed database backups, deleted data can remain for up to about 10 days after deletion: a restore is possible for 7 days, and Microsoft may keep backup data for up to 3 further days.
         Data are kept for as long as your Eine account is in use. When the deletion request has been processed, access to the data ends and the data are deleted. Signing out does not delete data stored in the account.
+        A user deleted from the sign-in service, including the email address, can remain recoverable there for up to 30 days and is then permanently deleted.
       </p>
       <p>
         Deletion of the account and the personal data linked to it is described on <a href="../delete-account/">Account deletion</a>.
         Eine does not offer a way to donate data for retention after account deletion.
         Eine does not currently keep anonymous nutritional histories after account deletion.
         <!--activation:privacy-retention-->
-        Deletion is requested by email. Requesting deletion inside the app is not available yet.
+        Deletion can be requested by email.
         <!--/activation:privacy-retention-->
       </p>
       <p class="proposed">
@@ -209,7 +210,7 @@
         <li>stop new data being saved to the account</li>
         <li>withdraw wellbeing consent</li>
         <!--activation:privacy-rights-->
-        <li>request deletion of the protected profile by email. Requesting deletion inside the app is not available yet. See <a href="../delete-account/">Account deletion</a>.</li>
+        <li>request deletion of the protected profile by email. See <a href="../delete-account/">Account deletion</a>.</li>
         <!--/activation:privacy-rights-->
         <li>contact <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
       </ul>
@@ -236,7 +237,7 @@
 
       <h2 id="version">Version and effective date</h2>
       <p>
-        This is the draft of 9 December 2026. The identifiers privacy-notice.v2 and core-service-acceptance.v2 are target identifiers. They are not an authority in force. This draft follows the in-app notice Privacy and terms of use. Publication is a separate decision.
+        This is the draft of 9 December 2026. The Eine pilot version asks you to accept the in-app notice Privacy and terms of use (identifiers privacy-notice.v2 and core-service-acceptance.v2). This draft is based on that notice. There is no approved published privacy policy yet. Publication is a separate decision.
         A change is published on this page only after the wording is approved and an effective date is set. Being visible on a development branch does not put the text into force.
       </p>
 

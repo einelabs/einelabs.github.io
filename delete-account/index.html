@@ -29,7 +29,7 @@
 
       <h2 id="request">Miten poistoa pyydetään</h2>
       <!--activation:deletion-request-->
-      <p>Poistoa pyydetään sähköpostilla. Sovellusta ei tarvitse asentaa uudelleen. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä.</p>
+      <p>Poistoa voi pyytää sähköpostilla. Sovellusta ei tarvitse asentaa uudelleen.</p>
       <ul>
         <li>
           Sähköpostilla: lähetä viesti osoitteeseen <a href="mailto:support@einelabs.com?subject=Eine-tilin%20poisto">support@einelabs.com</a> samasta osoitteesta, jolla kirjaudut Eineen. Aiheeksi "Eine-tilin poisto". Älä kirjoita viestiin muita tietoja.
@@ -49,7 +49,7 @@
 
       <h2 id="verification">Miten tilin omistus varmennetaan</h2>
       <p>
-        Kirjautuminen käyttää sähköpostin kertakäyttökoodia. Sähköpostipyynnössä osoitteen hallinta on tilin tunniste.
+        Kirjautumiseen käytetään sähköpostiosoitetta ja salasanaa. Aiemmin luoduilla tileillä kirjautuminen voi tapahtua sähköpostiin lähetettävällä kertakäyttökoodilla. Sähköpostipyynnössä omistus varmennetaan sillä, että hallitset kirjautumisosoitetta.
         Eine vastaa pyyntöön ja pyytää sinua vastaamaan samasta osoitteesta viestissä olevalla lyhyellä tunnisteella.
         Eine ei pyydä nimeä, henkilötunnusta, kuvia tai tilin sisältöä.
         Eine vastaa pyyntöihin samalla tavalla eikä kerro, onko osoitteella Eine-tiliä.
@@ -68,7 +68,7 @@
       <p>
         Hallittu poisto poistaa pilvestä Eine-profiilin tiedot, kuten ateriat, tallennetut ateriat, reseptit, profiilitiedot ja hyväksyntätiedot sekä niistä muodostetut ravitsemustulokset.
         Myös pilvivarmuuskopiotiedostot, laitteiden liitokset ja Eine-tilin kirjautumisyhteys poistetaan.
-        Ylläpitäjä poistaa kirjautumispalvelussa (Microsoft Entra External ID) olevan Eine-käyttäjän erillisellä toimella, jolloin sähköpostiosoite poistuu kirjautumispalvelusta.
+        Ylläpitäjä poistaa kirjautumispalvelussa (Microsoft Entra External ID) olevan Eine-käyttäjän erillisellä toimella. Poistettu käyttäjä, sähköpostiosoite mukaan lukien, voidaan palauttaa kirjautumispalvelussa enintään 30 päivän ajan, minkä jälkeen se poistetaan pysyvästi.
         Kun Eine-tili poistetaan, myös aktiivinen pilottijäsenyys päättyy. Tunnistettavat pilotin ilmoittautumistiedot poistetaan, ja pilottipaikka vapautuu.
       </p>
 
@@ -81,7 +81,7 @@
         Pilvitilin poisto ja puhelimessa oleva paikallinen kopio ovat eri asioita. Puhelimen ruokapäiväkirja ja hyvinvointimerkinnät säilyvät puhelimessa sinun omana kopionasi, vaikka pilvitili poistetaan. Sovellus ei poista niitä pelkän poistopyynnön vuoksi. Pilvitilin poiston jälkeen sovellus kirjaa sinut ulos, poistaa tallennetut kirjautumistiedot ja laiteliitoksen eikä synkronoi tietoja enää mihinkään. Voit viedä paikalliset tiedot tiedostoksi tai poistaa ne puhelimesta erikseen.
       </p>
       <p>
-        Hyvinvointitietojen pilvitallennus ei ole Einen pilottikäytössä päällä, joten pilvessä ei ole hyvinvointihistoriaa. Poistoprosessi kattaa hyvinvointitietojen pilvitallennuksen: tilin poisto poistaa pilveen tallennetut hyvinvointimerkinnät ja niiden pilvivarmuuskopiot. Pieni suojatietue ilman hyvinvointiarvoja säilyy, jotta poistetut tiedot eivät voi palata (ks. alla oleva luettelo).
+        Hyvinvointitietoja tallennetaan pilveen vain, jos annat erillisen suostumuksen. Ilman suostumusta merkintäsi pysyvät vain puhelimessa. Poistoprosessi kattaa hyvinvointitietojen pilvitallennuksen: tilin poisto poistaa pilveen tallennetut hyvinvointimerkinnät ja niiden pilvivarmuuskopiot. Pieni suojatietue ilman hyvinvointiarvoja säilyy, jotta poistetut tiedot eivät voi palata (ks. alla oleva luettelo).
       </p>
       <p>
         Suostumuksen peruuttaminen ilman tilin poistoa on eri toiminto. Se poistaa pilvessä olevan hyvinvointihistorian aktiivisista järjestelmistä. Sekään ei jätä anonymisoitua historiaa jäljelle.
@@ -98,7 +98,7 @@
         <li>Pieni yksityinen ylläpitäjän kirjaus tehdyistä poistoista (operaation tunniste, valmistumispäivä ja kirjautumistunniste), joka kuuluu Einen poistoprosessin toimintatapaan. Sitä käytetään vain poiston toteuttamiseen uudelleen, jos tietokanta palautetaan aiempaan ajankohtaan, ja se on tarkoitettu säilytettäväksi vain palautusajan. Päättymispäivää ei ole vielä päätetty.</li>
         <li>Poistopyyntösi sähköpostiketju (pyyntö, Einen varmennusvastaus ja lopputulos, lähettäjän sähköpostiosoite) säilyy tukipostilaatikossa pyynnön käsittelyn ajan ja sen jälkeen riitatilanteiden varalta. Ketjua ei poisteta automaattisesti. Päättymispäivää ei ole vielä päätetty.</li>
         <li>Käytetty aktivointikoodin rivi ilman henkilöä. Käytetty koodi pysyy käytettynä.</li>
-        <li>Kirjautumispalvelun (Microsoft Entra External ID) omat tiedot, myös sähköpostiosoite, siihen asti, kunnes ylläpitäjä on poistanut käyttäjän sieltä. Poisto ei ole valmis ennen kuin ylläpitäjä on kirjannut tämän. Microsoft voi pitää poistetun käyttäjän palautettavissa oman määräaikansa ajan. Sitä, koskeeko tämä Einen hakemistoa, ei ole vielä vahvistettu.</li>
+        <li>Kirjautumispalvelun (Microsoft Entra External ID) omat tiedot, myös sähköpostiosoite, siihen asti, kunnes ylläpitäjä on poistanut käyttäjän sieltä. Poisto ei ole valmis ennen kuin ylläpitäjä on kirjannut tämän. Poistettu käyttäjä voidaan palauttaa kirjautumispalvelussa vielä enintään 30 päivän ajan, minkä jälkeen se poistetaan pysyvästi.</li>
         <li>Pilvivarmuuskopiotiedostot: Azure Blob -palvelun poistosuoja pitää poistetun tiedoston palautettavissa 7 päivää. Poistoa ei merkitä valmiiksi, ennen kuin jokainen tiedosto on varmistettu poistuneeksi sekä aktiivisesta että poistosuojan luettelosta. Kopiota ei voi käyttää Eine-sovelluksessa.</li>
         <li>Tietokannan varmuuskopiot: Microsoft ylläpitää tietokannan automaattisia varmuuskopioita. Palautus on mahdollinen 7 päivän ajan, ja Microsoft voi säilyttää varmuuskopiotietoja enintään 3 päivää pidempään, joten poistettuja tietoja voi olla Microsoftin hallinnoimissa varmuuskopioissa enintään noin 10 päivää poiston jälkeen. Lisäpäivät eivät pidennä 7 päivän palautusaikaa. Palautus tehdään erilliselle palvelimelle, ja poisto toteutetaan uudelleen ennen kuin palautettua kopiota käytetään.</li>
         <li>Sovelluslokit: ne sisältävät reittien nimiä ja tilasanoja, eivät tilitunnuksia eivätkä sisältöä. Lokien säilytysaikaa ei ole vahvistettu tähän tekstiin.</li>
