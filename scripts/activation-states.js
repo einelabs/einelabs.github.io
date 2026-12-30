@@ -10,8 +10,8 @@
  * to rewrite every marked passage and the state file in one step.
  * scripts/check-site.js fails when a page disagrees with the stored state.
  *
- * "before": the web request path (email) is described as available, and the
- *           in-app path is stated as not yet available.
+ * "before": only the web request path (email) is described. The in-app path
+ *           is not mentioned.
  * "after":  the in-app path is described as available as well.
  */
 
@@ -32,7 +32,7 @@ const states = {
   before: {
     fi: {
       'deletion-request': [
-        '<p>Poistoa pyydetään sähköpostilla. Sovellusta ei tarvitse asentaa uudelleen. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä.</p>',
+        '<p>Poistoa voi pyytää sähköpostilla. Sovellusta ei tarvitse asentaa uudelleen.</p>',
         '<ul>',
         ...emailFi.map((l) => '  ' + l),
         '</ul>',
@@ -43,15 +43,15 @@ const states = {
         '</ul>',
       ],
       'privacy-rights': [
-        '<li>pyytää suojatun profiilin poistoa sähköpostilla. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä. Katso <a href="../delete-account/">Tilin poistaminen</a>.</li>',
+        '<li>pyytää suojatun profiilin poistoa sähköpostilla. Katso <a href="../delete-account/">Tilin poistaminen</a>.</li>',
       ],
       'privacy-retention': [
-        'Poistoa pyydetään sähköpostilla. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä.',
+        'Poistoa voi pyytää sähköpostilla.',
       ],
     },
     en: {
       'deletion-request': [
-        '<p>Deletion is requested by email. You do not need to reinstall the app. Requesting deletion inside the app is not available yet.</p>',
+        '<p>Deletion can be requested by email. You do not need to reinstall the app.</p>',
         '<ul>',
         ...emailEn.map((l) => '  ' + l),
         '</ul>',
@@ -62,10 +62,10 @@ const states = {
         '</ul>',
       ],
       'privacy-rights': [
-        '<li>request deletion of the protected profile by email. Requesting deletion inside the app is not available yet. See <a href="../delete-account/">Account deletion</a>.</li>',
+        '<li>request deletion of the protected profile by email. See <a href="../delete-account/">Account deletion</a>.</li>',
       ],
       'privacy-retention': [
-        'Deletion is requested by email. Requesting deletion inside the app is not available yet.',
+        'Deletion can be requested by email.',
       ],
     },
   },

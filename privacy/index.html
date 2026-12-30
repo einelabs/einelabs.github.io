@@ -47,9 +47,9 @@
 
       <h2 id="accounts">Tili ja kirjautuminen</h2>
       <p>
-        Eine-tili on suojattu profiili, johon laite voidaan yhdistää. Kirjautuminen käyttää sähköpostiin lähetettävää kertakäyttökoodia.
+        Eine-tili on suojattu profiili, johon laite voidaan yhdistää. Kirjautumiseen käytetään sähköpostiosoitetta ja salasanaa. Aiemmin luoduilla tileillä kirjautuminen voi tapahtua sähköpostiin lähetettävällä kertakäyttökoodilla.
         Hyväksytty kohdemalli nimeää kirjautumispalveluksi Microsoft Entra External ID:n. Sähköpostiosoitetta käsitellään, jotta tili voidaan luoda ja tunnistaa.
-        Kirjautumispalvelu käsittelee osoitteen. Tämä luonnos ei väitä tuntevansa jokaista kopiota, jonka kirjautumispalvelu siitä säilyttää.
+        Kirjautumispalvelu käsittelee osoitteen ja salasanan. Salasana annetaan Microsoftin kirjautumissivulla, eikä Einen sovellus tai palvelin saa sitä. Tämä luonnos ei väitä tuntevansa jokaista kopiota, jonka kirjautumispalvelu siitä säilyttää.
       </p>
       <p>
         Eine yhdistää kirjautumisen tuloksen sisäiseen tilitunnisteeseen. Sovellus voi käyttää myös asennustunnistetta, jotta juuri tämä laite liitetään tiliin.
@@ -70,7 +70,7 @@
       </p>
       <p>
         Ruokapäiväkirja toimii laitteella. Ateriat lähtevät Einen palvelimelle vain, kun ydinpalvelu on kyseisellä tilillä käytössä.
-        Tavallisessa julkaisukoonnissa tämä pilvisiirto on oletuksena suljettu. Tämä sivu kuvaa siirron, jotta kuvaus pysyy oikeana, jos tili hyväksytään palveluun.
+        Einen pilottiversiossa tämä pilvisiirto on päällä tileillä, jotka on hyväksytty pilottiin.
         Se ei tarkoita, että jokainen asennus lähettää aterioita Eineen.
       </p>
 
@@ -105,7 +105,7 @@
         Aiemmin laitteelle kertynyt historia siirtyy vain, kun käynnistät siirron itse. Näytön avaaminen ei siirrä sitä.
       </p>
       <p>
-        Uloskirjautuminen tai yhteyden katkaiseminen ei poista pilveen jo tallennettuja tietoja. Tilin poistaminen pilvestä ei poista tälle laitteelle tallennettuja tietoja.
+        Uloskirjautuminen tai yhteyden katkaiseminen ei poista pilveen jo tallennettuja tietoja. Tilin poistaminen pilvestä ei poista tälle laitteelle tallennettuja tietoja: ruokapäiväkirja ja hyvinvointimerkinnät säilyvät puhelimessa sinun omana, verkottomana kopionasi. Pilvitilin poiston jälkeen sovellus kirjaa sinut ulos, poistaa tallennetut kirjautumistiedot ja laiteliitoksen eikä synkronoi tietoja enää poistettuun tiliin. Voit viedä tiedot tiedostoksi tai poistaa ne sovelluksesta. Kirjautumistiedot tallennetaan laitteen suojattuun tallennustilaan, jota Androidin pilvivarmuuskopiointi ja laitteelta toiselle siirto eivät ota mukaan.
         Sovelluksen poistaminen laitteelta poistaa asennuksen paikallisen kopion. Pilveen lähettämättä jäänyttä tietoa ei voi palauttaa Einen palvelusta.
       </p>
 
@@ -120,7 +120,7 @@
       </p>
       <p>
         Teknisiä varmuuskopioita on enintään kymmenen, ja ne ovat enintään 180 päivää vanhoja.
-        Kun tilin poisto on hyväksytty, pääsy tietoihin päättyy heti ja tiedot poistetaan. Poistettu kopio voi säilyä teknisessä poistoturvassa enintään seitsemän päivää. Sitä ei voi tuona aikana käyttää tai palauttaa Eine-sovelluksessa.
+        Kun poistopyyntö on käsitelty, pääsy tietoihin päättyy ja tiedot poistetaan. Poistettu kopio voi säilyä teknisessä poistoturvassa enintään seitsemän päivää. Sitä ei voi tuona aikana käyttää tai palauttaa Eine-sovelluksessa.
       </p>
       <p>
         Kutsuttu osallistuja voidaan pyytää antamaan aktivointikoodi. Koodi on kertakäyttöinen, ja Eine säilyttää siitä tarkisteen, ei kirjoittamaasi koodia, sekä merkinnän hyväksynnästä.
@@ -186,19 +186,20 @@
       <p>
         Aktiivisia teknisiä varmuuskopioita on enintään kymmenen, ja ne ovat enintään 180 päivää vanhoja. Poistetun pilvikopion tekninen poistoturva on enintään seitsemän päivää.
         Microsoftin hallinnoimissa tietokannan varmuuskopioissa poistettuja tietoja voi olla enintään noin 10 päivää poiston jälkeen: palautus on mahdollinen 7 päivän ajan ja Microsoft voi säilyttää varmuuskopiotietoja enintään 3 päivää pidempään.
-        Tietoja säilytetään niin kauan kuin Eine-tilisi on käytössä. Kun tilin poisto on hyväksytty, pääsy tietoihin päättyy heti ja tiedot poistetaan. Uloskirjautuminen ei poista tilille tallennettuja tietoja.
+        Tietoja säilytetään niin kauan kuin Eine-tilisi on käytössä. Kun poistopyyntö on käsitelty, pääsy tietoihin päättyy ja tiedot poistetaan. Uloskirjautuminen ei poista tilille tallennettuja tietoja.
+        Kirjautumispalvelusta poistettu käyttäjä, sähköpostiosoite mukaan lukien, voidaan palauttaa siellä enintään 30 päivän ajan, minkä jälkeen se poistetaan pysyvästi.
       </p>
       <p>
         Tilin ja siihen liittyvien henkilötietojen poisto kuvataan sivulla <a href="../delete-account/">Tilin poistaminen</a>.
         Eine ei tarjoa mahdollisuutta luovuttaa tietoja säilytettäväksi tilin poiston jälkeen.
         Eine ei säilytä tällä hetkellä anonymisoitua ravintohistoriaa tilin poiston jälkeen.
         <!--activation:privacy-retention-->
-        Poistoa pyydetään sähköpostilla. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä.
+        Poistoa voi pyytää sähköpostilla.
         <!--/activation:privacy-retention-->
       </p>
       <p class="proposed">
         <strong>Avoin päätös.</strong>
-        Poiston jälkeen säilytettävien kirjausten (poistetun kirjautumistunnisteen päättymiskirjaus, poistotietue ja tilin otsaketieto, hyvinvointisuostumuksen tarkastusmerkintä ja pilvivarmuuskopiotiedoston kirjaus) sekä ylläpitäjän pienen poistokirjauksen ja poistopyynnön sähköpostiketjun säilytysaikaa ei ole päätetty. Yhdellekään niistä ei ole tänään automaattista päättymispäivää. Mikään niistä ei sisällä aterioiden tai hyvinvointimerkintöjen sisältöä. Kirjaukset sisältävät pseudonyymejä tunnisteita. Ne ovat henkilötietoja, eikä niitä pidetä anonyymeina tietoina. Täydellinen luettelo on sivulla <a href="../delete-account/#retained">Tilin poistaminen</a>.
+        Poiston jälkeen säilytettävien kirjausten (poistetun kirjautumistunnisteen päättymiskirjaus, poistotietue ja tilin otsaketieto, hyvinvointisuostumuksen tarkastusmerkintä, vain jos suostumus on joskus annettu, ja pilvivarmuuskopiotiedoston kirjaus) sekä ylläpitäjän pienen poistokirjauksen ja poistopyynnön sähköpostiketjun säilytysaikaa ei ole päätetty. Yhdellekään niistä ei ole tänään automaattista päättymispäivää. Mikään niistä ei sisällä aterioiden tai hyvinvointimerkintöjen sisältöä. Kirjaukset sisältävät pseudonyymejä tunnisteita. Ne ovat henkilötietoja, eikä niitä pidetä anonyymeina tietoina. Täydellinen luettelo on sivulla <a href="../delete-account/#retained">Tilin poistaminen</a>.
       </p>
 
       <h2 id="rights">Oikeutesi ja hallintakeinot</h2>
@@ -209,7 +210,7 @@
         <li>lopettaa uusien tietojen tallentamisen tilille</li>
         <li>peruuttaa hyvinvointisuostumuksen</li>
         <!--activation:privacy-rights-->
-        <li>pyytää suojatun profiilin poistoa sähköpostilla. Sovelluksen sisäinen poistopyyntö ei ole vielä käytettävissä. Katso <a href="../delete-account/">Tilin poistaminen</a>.</li>
+        <li>pyytää suojatun profiilin poistoa sähköpostilla. Katso <a href="../delete-account/">Tilin poistaminen</a>.</li>
         <!--/activation:privacy-rights-->
         <li>ottaa yhteyttä osoitteeseen <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
       </ul>
@@ -236,7 +237,7 @@
 
       <h2 id="version">Versio ja voimaantulo</h2>
       <p>
-        Tämä on luonnos 9.12.2026. Tunnukset <span lang="en">privacy-notice.v2</span> ja <span lang="en">core-service-acceptance.v2</span> ovat kohdetunnisteita. Ne eivät ole voimassa oleva auktoriteetti. Tämä luonnos seuraa sovelluksen ilmoitusta Tietosuoja ja käyttöehdot. Julkaisu on erillinen päätös.
+        Tämä on luonnos 9.12.2026. Einen pilottiversio pyytää hyväksymään sovelluksen ilmoituksen Tietosuoja ja käyttöehdot (tunnukset <span lang="en">privacy-notice.v2</span> ja <span lang="en">core-service-acceptance.v2</span>). Tämä luonnos pohjautuu siihen ilmoitukseen. Hyväksyttyä julkaistavaa tietosuojakäytäntöä ei vielä ole. Julkaisu on erillinen päätös.
         Muutos julkaistaan tällä sivulla vasta, kun sanamuoto on hyväksytty ja voimaantulopäivä on asetettu. Näkyvyys kehityshaarassa ei tee tekstistä voimassa olevaa.
       </p>
 

@@ -29,7 +29,7 @@
 
       <h2 id="request">How to request deletion</h2>
       <!--activation:deletion-request-->
-      <p>Deletion is requested by email. You do not need to reinstall the app. Requesting deletion inside the app is not available yet.</p>
+      <p>Deletion can be requested by email. You do not need to reinstall the app.</p>
       <ul>
         <li>
           By email: write to <a href="mailto:support@einelabs.com?subject=Eine%20account%20deletion">support@einelabs.com</a> from the address you use to sign in to Eine. Use the subject "Eine account deletion". Do not put other information in the message.
@@ -49,7 +49,7 @@
 
       <h2 id="verification">How account ownership is verified</h2>
       <p>
-        Sign-in uses an email one-time code. For an email request, control of that address is the account credential.
+        Sign-in uses your email address and a password. Accounts created earlier may sign in with a one-time code sent by email. For an email request, ownership is verified through your control of the sign-in address.
         Eine replies and asks you to answer from the same address with the short phrase in the reply.
         Eine does not ask for your name, a personal identity number, photos or the content of the account.
         Eine answers requests in the same way and does not say whether the address has an Eine account.
@@ -68,7 +68,7 @@
       <p>
         Governed deletion removes from the cloud the protected-profile data, such as meals, saved meals, recipes, profile details and acceptance records, and the nutrition results derived from them.
         Cloud backup files, device adoptions and the link between the Eine account and the sign-in service are also deleted.
-        An Eine operator deletes the Eine user in the sign-in service (Microsoft Entra External ID) by a separate action, which removes the email address from that service.
+        An Eine operator deletes the Eine user in the sign-in service (Microsoft Entra External ID) by a separate action. The deleted user, including the email address, can remain recoverable in that service for up to 30 days and is then permanently deleted.
         When the Eine account is deleted, active pilot membership ends as well. Identifiable pilot enrolment records are deleted, and the pilot place becomes available again.
       </p>
 
@@ -78,16 +78,19 @@
         Eine does not currently keep anonymous nutrition or wellbeing histories, and deletion does not leave such a dataset behind.
       </p>
       <p>
-        Cloud storage of wellbeing data is not switched on in Eine's pilot, so no wellbeing history is held in the cloud. The deletion process does not yet cover cloud storage of wellbeing data, and it will be extended to cover it before that storage is switched on.
+        Deleting the cloud account and the local copy on your phone are different things. The food diary and wellbeing entries on your phone stay there as your own copy after the cloud account is deleted. The app does not remove them merely because deletion was requested. After the cloud account is deleted the app signs you out, removes the stored sign-in credentials and the device link, and no longer synchronises anything. You can export the local data to a file, or erase it from the phone separately.
+      </p>
+      <p>
+        Wellbeing entries are stored in the cloud only if you give separate consent. Without consent, your entries stay only on your phone. The deletion process covers cloud storage of wellbeing data: deleting the account erases the wellbeing entries held in the cloud and their cloud backup files. One small security record without wellbeing values stays so that deleted data cannot come back (see the list below).
       </p>
       <p>
         Withdrawing consent without deleting the account is a different action. It removes wellbeing history in the cloud from the active systems. That action does not leave an anonymous history either.
       </p>
 
       <h2 id="retained">What information may legitimately remain</h2>
-      <p>After deletion Eine keeps four small records in its database that contain no nutritional or profile content: the retirement record, the deletion record with the account header, the consent audit entry and the backup-file record. None of them has an automatic end date today. The list below also names the other places where data can remain. Where an item says "No end date has been decided yet", the final retention period has not been decided. A decided period will be stated in the privacy policy.</p>
+      <p>After deletion Eine keeps four small records in its database that contain no nutritional or profile content: the retirement record, the deletion record with the account header, the consent audit entry (only if consent was ever granted) and the backup-file record. The wellbeing service also keeps one small security record with a random account id, counters and closed state words, and no wellbeing values; it stops deleted data from coming back. None of them has an automatic end date today. The list below also names the other places where data can remain. Where an item says "No end date has been decided yet", the final retention period has not been decided. A decided period will be stated in the privacy policy.</p>
       <ul>
-        <li>Local data stored on this device. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device. Data on the device stays on the device.</li>
+        <li>Local data stored on this device: the food diary and wellbeing entries stay on your phone only as your own offline copy. They do not synchronise to the deleted account, and you can export them to a file or erase them in the app or by uninstalling the app. Eine does not control this copy and cannot restore it. Signing out or disconnecting does not delete cloud data, and cloud deletion does not delete data on the device. Data on the device stays on the device.</li>
         <li>A retirement record of the deleted account (sign-in identifier): the sign-in service's pseudonymous sign-in identifier for the person, Eine's opaque internal account id and the date. It holds no name and no email address. It stops the same sign-in from reopening or re-creating the account, and it allows a restored backup to be cleaned again. The intention is to keep it only for as long as preventing the account from being re-created requires. No end date has been decided yet.</li>
         <li>The deletion record and the account header: a random account id, the state "deleted", request and operation identifiers, closed step words, row counts and timestamps. The record shows that the request was received and carried out, keeps the old account id refused, and allows the deletion to be carried out again after a database restore. No end date has been decided yet.</li>
         <li>The wellbeing-consent audit entry, if wellbeing consent was ever recorded: consent and policy versions, app version, language and timestamps. It is proof of when consent was given and withdrawn. It does not contain wellbeing content. No end date has been decided yet.</li>
@@ -95,7 +98,7 @@
         <li>A small private operator record of completed deletions (operation identifier, completion date and sign-in identifier), which belongs to Eine's deletion operating procedure. It is used only to carry out a deletion again if the database is restored to an earlier point in time, and it is meant to be kept only for the restore window. No end date has been decided yet.</li>
         <li>The email thread of your deletion request (the request, Eine's verification reply, the outcome and the sender's email address) stays in the support mailbox while the request is handled and afterwards for the case of a dispute. It is not deleted automatically. No end date has been decided yet.</li>
         <li>A used activation-code row with no person attached. A used code stays used.</li>
-        <li>The sign-in service's (Microsoft Entra External ID) own records, including the email address, until an Eine operator has deleted the user there. The deletion is not complete until the operator has recorded this. Microsoft may keep a deleted user recoverable for a period of its own. Whether that applies to Eine's directory has not yet been confirmed.</li>
+        <li>The sign-in service's (Microsoft Entra External ID) own records, including the email address, until an Eine operator has deleted the user there. The deletion is not complete until the operator has recorded this. A deleted user can then remain recoverable in that service for up to 30 days and is then permanently deleted.</li>
         <li>Cloud backup files: Azure Blob soft delete keeps a deleted file recoverable for 7 days. The deletion is not marked complete until each file is confirmed absent from both the active and the soft-deleted listing. The copy cannot be used in the Eine app.</li>
         <li>Database backups: Microsoft keeps automatic backups of the database. A restore is possible for 7 days, and Microsoft may keep backup data for up to 3 further days, so deleted data can remain in Microsoft-managed backups for up to about 10 days after deletion. The extra days do not extend the 7-day restore window. A restore is made into a separate server, and the deletion is carried out again before the restored copy is used.</li>
         <li>Application logs: they contain route names and status words, not account identifiers or content. The log retention period has not been confirmed for this text.</li>

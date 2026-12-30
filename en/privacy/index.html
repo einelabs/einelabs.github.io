@@ -47,9 +47,9 @@
 
       <h2 id="accounts">Account and sign-in</h2>
       <p>
-        An Eine account is a protected profile that a device can be linked to. Sign-in uses a one-time code sent by email.
+        An Eine account is a protected profile that a device can be linked to. Sign-in uses your email address and a password. Accounts created earlier may sign in with a one-time code sent by email.
         The approved target model names Microsoft Entra External ID as the sign-in service. The email address is processed so that an account can be created and recognised.
-        The sign-in service processes the address. This draft does not claim to know every copy of that address which the sign-in service keeps.
+        The sign-in service processes the address and the password. The password is entered on Microsoft's sign-in page, and the Eine app and backend do not receive it. This draft does not claim to know every copy of that address which the sign-in service keeps.
       </p>
       <p>
         Eine maps the result of sign-in to an internal account identifier. The app may also use an installation identifier so that this device is linked to the account.
@@ -70,7 +70,7 @@
       </p>
       <p>
         The food diary works on the device. Meals are sent to Eine's backend only when the core service is enabled for that account.
-        In an ordinary release build this cloud transfer is closed by default. This page describes the transfer so the description stays accurate if an account is admitted.
+        In the Eine pilot version this cloud transfer is on for accounts that have been admitted to the pilot.
         It does not mean that every installation sends meals to Eine.
       </p>
 
@@ -105,7 +105,7 @@
         History already kept on the device moves only when you start that transfer yourself. Opening a screen does not move it.
       </p>
       <p>
-        Signing out or disconnecting does not delete data already stored in the cloud. Deleting the account in the cloud does not delete data stored on this device.
+        Signing out or disconnecting does not delete data already stored in the cloud. Deleting the account in the cloud does not delete data stored on this device: the food diary and wellbeing entries stay on your phone as your own offline copy. After the cloud account is deleted the app signs you out, removes the stored sign-in credentials and the device link, and no longer synchronises to the deleted account. You can export the data to a file or erase it in the app. Sign-in credentials are kept in the device's secure storage, which Android cloud backup and device-to-device transfer do not include.
         Uninstalling the app removes the local copy held by that installation. Data that was never sent cannot be restored from Eine's service.
       </p>
 
@@ -120,7 +120,7 @@
       </p>
       <p>
         There are at most ten technical backups, and they are at most 180 days old.
-        When account deletion is accepted, access to the data ends immediately and the data are deleted. A deleted copy may remain in the technical deletion safeguard for at most seven days. It cannot be used or restored in the Eine app during that time.
+        When the deletion request has been processed, access to the data ends and the data are deleted. A deleted copy may remain in the technical deletion safeguard for at most seven days. It cannot be used or restored in the Eine app during that time.
       </p>
       <p>
         An invited participant may be asked for an activation code. The code is single-use, and Eine keeps a verifier rather than the code you typed, together with a record of acceptance.
@@ -186,19 +186,20 @@
       <p>
         There are at most ten active technical backups, and they are at most 180 days old. The technical deletion safeguard for a deleted cloud copy is at most seven days.
         In Microsoft-managed database backups, deleted data can remain for up to about 10 days after deletion: a restore is possible for 7 days, and Microsoft may keep backup data for up to 3 further days.
-        Data are kept for as long as your Eine account is in use. When account deletion is accepted, access to the data ends immediately and the data are deleted. Signing out does not delete data stored in the account.
+        Data are kept for as long as your Eine account is in use. When the deletion request has been processed, access to the data ends and the data are deleted. Signing out does not delete data stored in the account.
+        A user deleted from the sign-in service, including the email address, can remain recoverable there for up to 30 days and is then permanently deleted.
       </p>
       <p>
         Deletion of the account and the personal data linked to it is described on <a href="../delete-account/">Account deletion</a>.
         Eine does not offer a way to donate data for retention after account deletion.
         Eine does not currently keep anonymous nutritional histories after account deletion.
         <!--activation:privacy-retention-->
-        Deletion is requested by email. Requesting deletion inside the app is not available yet.
+        Deletion can be requested by email.
         <!--/activation:privacy-retention-->
       </p>
       <p class="proposed">
         <strong>Open decision.</strong>
-        The retention period for the records kept after deletion (the retirement record of the deleted sign-in identifier, the deletion record and account header, the wellbeing-consent audit entry and the backup-file record), for the small private operator record of completed deletions and for the email thread of a deletion request has not been decided. None of them has an automatic end date today. None of them contains the content of meals or wellbeing entries. The records contain pseudonymous identifiers. They are personal data and are not treated as anonymous data. The full list is on <a href="../delete-account/#retained">Account deletion</a>.
+        The retention period for the records kept after deletion (the retirement record of the deleted sign-in identifier, the deletion record and account header, the wellbeing-consent audit entry, only if consent was ever granted, and the backup-file record), for the small private operator record of completed deletions and for the email thread of a deletion request has not been decided. None of them has an automatic end date today. None of them contains the content of meals or wellbeing entries. The records contain pseudonymous identifiers. They are personal data and are not treated as anonymous data. The full list is on <a href="../delete-account/#retained">Account deletion</a>.
       </p>
 
       <h2 id="rights">Your rights and controls</h2>
@@ -209,7 +210,7 @@
         <li>stop new data being saved to the account</li>
         <li>withdraw wellbeing consent</li>
         <!--activation:privacy-rights-->
-        <li>request deletion of the protected profile by email. Requesting deletion inside the app is not available yet. See <a href="../delete-account/">Account deletion</a>.</li>
+        <li>request deletion of the protected profile by email. See <a href="../delete-account/">Account deletion</a>.</li>
         <!--/activation:privacy-rights-->
         <li>contact <a href="mailto:support@einelabs.com">support@einelabs.com</a></li>
       </ul>
@@ -236,7 +237,7 @@
 
       <h2 id="version">Version and effective date</h2>
       <p>
-        This is the draft of 9 December 2026. The identifiers privacy-notice.v2 and core-service-acceptance.v2 are target identifiers. They are not an authority in force. This draft follows the in-app notice Privacy and terms of use. Publication is a separate decision.
+        This is the draft of 9 December 2026. The Eine pilot version asks you to accept the in-app notice Privacy and terms of use (identifiers privacy-notice.v2 and core-service-acceptance.v2). This draft is based on that notice. There is no approved published privacy policy yet. Publication is a separate decision.
         A change is published on this page only after the wording is approved and an effective date is set. Being visible on a development branch does not put the text into force.
       </p>
 
